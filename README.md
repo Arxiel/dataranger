@@ -39,9 +39,9 @@ pip install dataranger
 dataranger demo
 ```
 
-The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add --open to have it open the dashboard for you when it finishes (available from the next release).
+The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add `--open` to have it open the dashboard for you when it finishes.
 
-<p align="center"><sub>Works with Snowflake · dbt · DuckDB · CSV and Parquet files · GitHub Actions · MCP</sub></p>
+<p align="center"><sub>Works with Snowflake · dbt · DuckDB · CSV, Parquet and JSON Lines files · GitHub Actions · MCP</sub></p>
 
 ![Installing DataRanger, running the demo, and opening a fixed incident in the report](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/demo.gif)
 
@@ -406,7 +406,7 @@ docker run --rm -i ghcr.io/akshaysharma1088/dataranger:latest
 
 Runs DataRanger as the same MCP server over stdio, for hosts that run tools in a container rather
 than a local Python environment. Pin a version instead of `latest` with
-`ghcr.io/akshaysharma1088/dataranger:v0.6.2`, and so on for any tagged release.
+`ghcr.io/akshaysharma1088/dataranger:v0.9.3`, and so on for any tagged release.
 
 ## What data leaves your machine
 
@@ -494,6 +494,8 @@ sent anywhere. When the docs do not cover a question he says so and points you t
 ## Contributing
 
 Contributions are welcome. Issues labelled [good first issue](https://github.com/akshaysharma1088/dataranger/labels/good%20first%20issue) are small and come with clear steps; see [CONTRIBUTING.md](CONTRIBUTING.md) to get started. New here? The list of open starter tasks is in [Start here](https://github.com/akshaysharma1088/dataranger/issues/175).
+
+Thank you to everyone who has contributed code and docs so far: [@shivakumar777-web](https://github.com/shivakumar777-web), [@YJuDeAd](https://github.com/YJuDeAd), [@Beehtrix](https://github.com/Beehtrix), [@amirplop](https://github.com/amirplop), [@KingEmma7](https://github.com/KingEmma7), [@Alberto7131](https://github.com/Alberto7131) and [@exitliqllm](https://github.com/exitliqllm). The [changelog](https://github.com/akshaysharma1088/dataranger/blob/main/CHANGELOG.md) credits each change.
 
 ## Citing
 
