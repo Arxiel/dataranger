@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <a href="https://akshaysharma1088.github.io/dataranger/"><b>Documentation</b></a> ·
-  <a href="https://akshaysharma1088.github.io/dataranger/getting-started/">Quickstart</a> ·
-  <a href="https://akshaysharma1088.github.io/dataranger/playground/">Playground</a> ·
-  <a href="https://akshaysharma1088.github.io/dataranger/existing-monitoring/">With existing monitoring</a> ·
-  <a href="#questions-ask-ranger-zero">Ask Ranger Zero</a>
+  <a href="https://akshaysharma1088.github.io/dataranger/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs.svg" alt="Documentation" height="44"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/getting-started/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart.svg" alt="Quickstart" height="44"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/playground/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground.svg" alt="Playground" height="44"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/existing-monitoring/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring.svg" alt="With existing monitoring" height="44"></picture></a>
+  <a href="#questions-ask-ranger-zero"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger.svg" alt="Ask Ranger Zero" height="44"></picture></a>
 </p>
 
 <p align="center">
@@ -34,10 +34,11 @@
 
 ## See it in a minute
 
-```bash
-pip install dataranger
-dataranger demo
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/terminal.svg" alt="Terminal: pip install dataranger, then dataranger demo, which reports 37 incidents: 16 fixed, 5 checked and left alone, 16 for you." width="100%">
+</p>
+
+To copy: `pip install dataranger && dataranger demo`
 
 The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add `--open` to have it open the dashboard for you when it finishes.
 

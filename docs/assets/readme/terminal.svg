@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="Terminal: pip install dataranger, then dataranger demo, which reports 37 incidents: 16 fixed, 5 checked and left alone, 16 for you.">
+<style>
+@keyframes t1{0%,3%{transform:scaleX(0)}14%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes t2{0%,22%{transform:scaleX(0)}34%,96%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes o1{0%,42%{opacity:0;transform:translateY(6px)}48%,96%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes p2{0%,20%{opacity:0}22%,96%{opacity:1}100%{opacity:0}}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+.ty{transform-box:fill-box;transform-origin:left center}.ty1{animation:t1 11s steps(22) infinite}.ty2{animation:t2 11s steps(15) infinite}
+.o1{animation:o1 11s ease-out infinite}.p2{animation:p2 11s linear infinite}.cu{animation:cur 1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><clipPath id="k1"><rect class="ty ty1" x="72" y="72" width="300.4" height="34"/></clipPath><clipPath id="k2"><rect class="ty ty2" x="72" y="122" width="208.0" height="34"/></clipPath></defs>
+<rect width="1200" height="260" rx="16" fill="#0A0F0D"/><rect x="1" y="1" width="1198" height="258" rx="15" fill="none" stroke="#1F2D27" stroke-width="2"/>
+<circle cx="32" cy="30" r="7" fill="#FF5F56"/><circle cx="56" cy="30" r="7" fill="#FFBD2E"/><circle cx="80" cy="30" r="7" fill="#27C93F"/>
+<text x="600" y="35" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#7F968C">dataranger</text>
+<text x="40" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#4FD39A">$</text>
+<text clip-path="url(#k1)" x="72" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#E8F1EC">pip install dataranger</text><text clip-path="url(#k2)" x="72" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#E8F1EC">dataranger demo</text><g class="p2"><text x="40" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#4FD39A">$</text></g>
+<text class="o1" x="40" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18"><tspan fill="#E8F1EC">37 incidents: </tspan><tspan fill="#4FD39A">16 fixed</tspan><tspan fill="#E8F1EC">, 5 checked and left alone, </tspan><tspan fill="#F0B93A">16 for you</tspan><tspan fill="#E8F1EC">. Report: dataranger-demo/dashboard.html</tspan></text>
+<g class="o1"><text x="40" y="240" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#4FD39A">$</text><rect class="cu" x="72" y="222" width="12" height="22" fill="#E8F1EC" opacity=".85"/></g>
+</svg>
