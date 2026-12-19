@@ -530,7 +530,7 @@ Claude Desktop, Cursor or VS Code (add to the client's MCP config):
 
 Or `pip install dataranger` and use `dataranger mcp` as the command. DataRanger is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.akshaysharma1088/dataranger`.
 
-[![akshaysharma1088/dataranger MCP server](https://glama.ai/mcp/servers/akshaysharma1088/dataranger/badges/score.svg)](https://glama.ai/mcp/servers/akshaysharma1088/dataranger)
+[![akshaysharma1088/dataranger MCP server](https://glama.ai/mcp/servers/akshaysharma1088/dataranger/badges/score.svg)](https://glama.ai/mcp/servers/akshaysharma1088/dataranger) [![M8ven verified](https://m8ven.ai/badge/mcp/akshaysharma1088-dataranger-173v2d?v=d052eb71331cfc977f48f7f620ded&variant=verified)](https://m8ven.ai/mcp/akshaysharma1088-dataranger-173v2d?s=readme)
 
 The server exposes six tools:
 
