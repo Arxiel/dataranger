@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/hero-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/hero.svg" width="100%" alt="DataRanger. Your pipeline recovered. Is your data actually correct? DataRanger tests every candidate fix against the source control totals and applies only what it can verify."></picture>
+  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/banner.svg" alt="DataRanger patrols your data, fixes what it can prove, and calls you for the rest." width="820">
 </p>
 
 <!-- mcp-name: io.github.akshaysharma1088/dataranger -->

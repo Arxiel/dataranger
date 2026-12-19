@@ -162,12 +162,65 @@ def mark(kind):
     return f'<rect x="-4.6" y="-4.6" width="9.2" height="9.2" rx="1.5" fill="{BG}" stroke="{GREEN}" stroke-width="2.2"/>'
 
 
+POSES = [  # (file, shown from, shown until) as shares of the patrol cycle: Ranger Zero follows the story
+    ("scanning", 0.00, 0.40),    # the scanner is walking the trail
+    ("repairing", 0.40, 0.64),   # a candidate fix is tried on a copy
+    ("verified", 0.64, 0.80),    # the fix matches the source
+    ("needs-you", 0.80, 0.93),   # anything unproven goes to a person
+]
+RANGER_HEIGHT = 88  # pixels tall on the banner; the PNGs are drawn at 2x for sharp edges
+
+
+def add_ranger_zero(svg):
+    """Adds Ranger Zero beside the trail, changing pose as the patrol moves through its stages.
+
+    Idempotent, so it can run on an existing banner.svg (``--ranger-only``) without the fonts. With
+    animation off, Ranger Zero shows the finished "verified" pose.
+    """
+    import base64
+    from PIL import Image
+
+    if 'id="ranger-zero"' in svg:
+        return svg
+    here = Path(__file__).parent
+    css, imgs = [], []
+    fade = 0.02
+    for name, a, b in POSES:
+        im = Image.open(here / f"ranger-zero-{name}.png").convert("RGBA")
+        h = RANGER_HEIGHT
+        w = round(im.width * h / im.height)
+        buf = BytesIO()
+        im.resize((w * 2, h * 2), Image.LANCZOS).quantize(256, method=Image.FASTOCTREE).save(buf, "PNG", optimize=True)
+        data = base64.b64encode(buf.getvalue()).decode()
+        cls = "z" + name.replace("-", "")
+        if a == 0.0:  # first pose: visible at the start, fades out, and is back for the next cycle
+            frames = f"0%,{pct(b - fade)}{{opacity:1}}{pct(b)},96%{{opacity:0}}100%{{opacity:1}}"
+        elif b >= 0.93:  # last pose: fades out as the trail resets
+            frames = f"0%,{pct(a - fade)}{{opacity:0}}{pct(a)},{pct(0.93)}{{opacity:1}}{pct(0.97)},100%{{opacity:0}}"
+        else:
+            frames = f"0%,{pct(a - fade)}{{opacity:0}}{pct(a)},{pct(b - fade)}{{opacity:1}}{pct(b)},100%{{opacity:0}}"
+        css.append(f"@keyframes {cls}{{{frames}}}.{cls}{{opacity:0;animation:{cls} {CYCLE}s linear infinite}}")
+        imgs.append(f'<image class="z {cls}" x="{-w / 2:.1f}" y="{-h}" width="{w}" height="{h}" href="data:image/png;base64,{data}"/>')
+    css.append("@keyframes zb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}.zb{animation:zb 1.6s ease-in-out infinite}")
+    css.append("@media (prefers-reduced-motion:reduce){.z{animation:none!important;opacity:0}.zverified{opacity:1}}")
+    group = f'<g id="ranger-zero" transform="translate(1100 234)"><g class="zb">{"".join(imgs)}</g></g>'
+    return svg.replace("</style>", "".join(css) + "</style>", 1).replace("</svg>", group + "</svg>")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--display", required=True, help="Barlow Semi Condensed SemiBold font file")
-    ap.add_argument("--text", required=True, help="Source Sans 3 Regular font file")
+    ap.add_argument("--ranger-only", action="store_true", help="only add Ranger Zero to the existing banner.svg (no fonts needed)")
+    ap.add_argument("--display", help="Barlow Semi Condensed SemiBold font file")
+    ap.add_argument("--text", help="Source Sans 3 Regular font file")
     ap.add_argument("--out", default=str(Path(__file__).with_name("banner.svg")))
     args = ap.parse_args()
-    svg = build(Type(args.display), Type(args.text))
+    if args.ranger_only:
+        out = Path(args.out)
+        out.write_text(add_ranger_zero(out.read_text(encoding="utf-8")), encoding="utf-8")
+        print(f"{out}: Ranger Zero added")
+        raise SystemExit(0)
+    if not (args.display and args.text):
+        ap.error("--display and --text are required unless --ranger-only is given")
+    svg = add_ranger_zero(build(Type(args.display), Type(args.text)))
     Path(args.out).write_text(svg, encoding="utf-8")
     print(f"{args.out}: {len(svg) / 1024:.1f} KB")
