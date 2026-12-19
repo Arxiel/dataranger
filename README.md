@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/banner.svg" alt="DataRanger patrols your data, fixes what it can prove, and calls you for the rest." width="820">
+  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/banner.svg?v=4" alt="DataRanger patrols your data, fixes what it can prove, and calls you for the rest." width="820">
 </p>
 
 <!-- mcp-name: io.github.akshaysharma1088/dataranger -->
@@ -15,27 +15,31 @@
 </p>
 
 <p align="center">
-  <a href="https://akshaysharma1088.github.io/dataranger/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs.svg" alt="Documentation" height="44"></picture></a>
-  <a href="https://akshaysharma1088.github.io/dataranger/getting-started/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart.svg" alt="Quickstart" height="44"></picture></a>
-  <a href="https://akshaysharma1088.github.io/dataranger/playground/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground.svg" alt="Playground" height="44"></picture></a>
-  <a href="https://akshaysharma1088.github.io/dataranger/existing-monitoring/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring.svg" alt="With existing monitoring" height="44"></picture></a>
-  <a href="#questions-ask-ranger-zero"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger.svg" alt="Ask Ranger Zero" height="44"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-docs.svg?v=4" alt="Documentation" height="38"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/getting-started/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-quickstart.svg?v=4" alt="Quickstart" height="38"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/playground/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-playground.svg?v=4" alt="Playground" height="38"></picture></a>
+  <a href="https://akshaysharma1088.github.io/dataranger/existing-monitoring/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-monitoring.svg?v=4" alt="With existing monitoring" height="38"></picture></a>
+  <a href="#questions-ask-ranger-zero"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/btn-ranger.svg?v=4" alt="Ask Ranger Zero" height="38"></picture></a>
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats.svg" width="100%" alt="Share of incidents that ended with a wrong fix applied: rules engine 31.1 percent, agent checked by monitors 23.8 percent, DataRanger 0.56 percent, on synthetic data"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats.svg?v=4" width="100%" alt="Share of incidents that ended with a wrong fix applied: rules engine 31.1 percent, agent checked by monitors 23.8 percent, DataRanger 0.56 percent, on synthetic data"></picture>
 </p>
 
 <p align="center"><sub>Synthetic benchmark, not a production result. The agent here is template-based, not a language model. DataRanger's 0.56% is calibrated for a 1% target. <a href="docs/benchmarks.md">Method and limits</a>.</sub></p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how.svg" width="100%" alt="How a patrol works: detect, verify, decide"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how.svg?v=4" width="100%" alt="How a patrol works: detect, verify, decide"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/features-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/features.svg?v=4" alt="Detection without an LLM. Fixes verified against the source. A new version, never an overwrite. Escalation with evidence. Every decision logged. Runs on your machine." width="900"></picture>
 </p>
 
 ## See it in a minute
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/terminal.svg" alt="Terminal: pip install dataranger, then dataranger demo, which reports 37 incidents: 16 fixed, 5 checked and left alone, 16 for you." width="100%">
+  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/terminal.svg?v=4" alt="Terminal: pip install dataranger, then dataranger demo, which reports 37 incidents: 16 fixed, 5 checked and left alone, 16 for you." width="100%">
 </p>
 
 To copy: `pip install dataranger && dataranger demo`
@@ -43,10 +47,10 @@ To copy: `pip install dataranger && dataranger demo`
 The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add `--open` to have it open the dashboard for you when it finishes.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works.svg" width="100%" alt="Works with Snowflake, Postgres, dbt, DuckDB, CSV and Parquet files, GitHub Actions and MCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works.svg?v=4" width="100%" alt="Works with Snowflake, Postgres, dbt, DuckDB, CSV and Parquet files, GitHub Actions and MCP"></picture>
 </p>
 
-![Installing DataRanger, running the demo, and opening a fixed incident in the report](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/demo.gif)
+![Installing DataRanger, running the demo, and opening a fixed incident in the report](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/demo.gif?v=4)
 
 For each incident the report shows every fix DataRanger tested on a copy and how far each one left the data from the source's control totals. Above, dividing one channel's amounts by 100 matches the source exactly, so that fix was applied; the same fix on every channel would have left a 99% gap. To run it on your own tables, see [Try it](#try-it).
 
@@ -86,10 +90,16 @@ Every patrol writes one self-contained page that answers a data team's morning q
 Run the [demo notebook](examples/try_dataranger.ipynb) in your browser to see the
 summary, audit rows and interactive dashboard without installing anything locally.
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c01.svg?v=4" alt="Terminal, bash: pip install dataranger">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 pip install dataranger
 dataranger demo                 # patrol a sample table with planted problems; opens as dataranger-demo/dashboard.html
 ```
+
+</details>
 
 On Windows, if `dataranger` is "not recognized" after installing, run it as `python -m dataranger` instead.
 
@@ -97,13 +107,23 @@ On Windows, if `dataranger` is "not recognized" after installing, run it as `pyt
 
 On your own DuckDB tables (a fact table partitioned by date, a reference table, and the source's control totals):
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c02.svg?v=4" alt="Terminal, bash: dataranger patrol --db warehouse.duckdb --table payments --ref-table c">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger patrol --db warehouse.duckdb --table payments --ref-table customers \
     --manifest-table control_totals --key payment_id --reference customer_id \
     --date booking_date --segment channel --amount amount
 ```
 
+</details>
+
 Or point it straight at exported files, no database needed. The reader follows the extension: `.csv`, `.tsv`, `.parquet`/`.pq` or `.jsonl`/`.ndjson`. CSV, TSV and JSON Lines exports can also use gzip (`.csv.gz`, `.tsv.gz`, `.jsonl.gz`, `.ndjson.gz`) or Zstandard (`.csv.zst`, `.tsv.zst`, `.jsonl.zst`, `.ndjson.zst`). A spreadsheet can be read directly too: `pip install "dataranger[excel]"` and pass the `.xlsx`, with `--sheet NAME` when the data is not on the first worksheet (the old binary `.xls` is not supported, so save it as `.xlsx`):
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c03.svg?v=4" alt="Terminal, bash: dataranger patrol --facts-file payments.csv --ref-file customers.csv \">
+
+<details><summary>Copy as text</summary>
 
 ```bash
 dataranger patrol --facts-file payments.csv --ref-file customers.csv \
@@ -111,11 +131,17 @@ dataranger patrol --facts-file payments.csv --ref-file customers.csv \
     --date booking_date --segment channel --amount amount
 ```
 
+</details>
+
 Use one source at a time. With files, `--table` is optional and only sets the report title (it defaults to the facts file name). Add `--days 45` to any source to patrol only the most recent days.
 
 The control-totals table has one row per date and segment, plus a row with segment `*` for the whole day, with columns `n` (rows) and `amount` (sum). DataRanger never modifies your tables: fixed partitions go to `fixed_version.csv`, every decision and its evidence to `audit.jsonl`, a one-row-per-incident summary for spreadsheets to `incidents.csv`, and the morning report to `dashboard.html`.
 
 If you don't keep a control-totals table yet, build it from the raw or landing table the facts are loaded from, with the same column flags:
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c04.svg?v=4" alt="Terminal, bash: dataranger totals --db warehouse.duckdb --table raw.payments --out-tab">
+
+<details><summary>Copy as text</summary>
 
 ```bash
 dataranger totals --db warehouse.duckdb --table raw.payments --out-table ops.payments_totals \
@@ -123,6 +149,8 @@ dataranger totals --db warehouse.duckdb --table raw.payments --out-table ops.pay
 dataranger totals --facts-file raw_payments.parquet --out control_totals.csv \
     --date booking_date --segment channel --amount amount
 ```
+
+</details>
 
 `totals` counts each day's rows (a timestamp counts toward its calendar day) and sums the amount, per segment and for the whole day. It stops if a row has no date, or has the segment value `*`. Rows with no segment count only toward the day's `*` row. Running it again replaces the output. `--out-table` is the only way DataRanger writes to your database: it writes only the table you name, replaces an existing table only if that table already has the control-totals columns, and never replaces the `--table` it reads from. The totals are only as independent as the table they come from, so build them upstream of the load you want to check.
 
@@ -150,9 +178,15 @@ and includes instructions for your own tables.
 
 The default threshold was calibrated on the DQ-Repair benchmark for a 1% target. Once people have reviewed some of DataRanger's decisions, calibrate on your own data:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c05.svg?v=4" alt="Terminal, bash: dataranger calibrate --audit report/audit.jsonl --labels reviewed.csv ">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger calibrate --audit report/audit.jsonl --labels reviewed.csv --alpha 0.01
 ```
+
+</details>
 
 `reviewed.csv` has columns `partition` and `verdict` (right or wrong). About 300 reviewed incidents certify a 1% target and about 60 certify 5%.
 
@@ -176,10 +210,16 @@ One limit remains: a swap on a day whose control totals are also short of late r
 
 A fresh partition can look broken simply because its records haven't all landed yet. Give DataRanger a grace period:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c06.svg?v=4" alt="Terminal, bash: dataranger patrol --facts-file payments.csv --ref-file customers.csv \">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger patrol --facts-file payments.csv --ref-file customers.csv \
     --manifest-file control_totals.csv --lateness-days 2
 ```
+
+</details>
 
 A partition that is *short* of its control totals and is no more than `--lateness-days` days older than the most recent day in the data is reported as **still open** — neither auto-fixed nor escalated — instead of as an incident. (DataRanger has no load timestamp to measure from, so the window counts back from the most recent day it sees, not from wall-clock time.) The next patrol checks it again: once the data fills in, the "still open" entry disappears on its own; if it's still short once it falls outside the window, it's reported as an ordinary incident. A *surplus* of rows is always reported immediately, inside the window or not, since extra rows are not what late arrivals look like. For a dbt model, set `lateness_days` in the `meta.dataranger` block instead of passing the flag every time.
 
@@ -187,17 +227,27 @@ A partition that is *short* of its control totals and is no more than `--latenes
 
 When the source is a flat file, its own trailer line (or a sidecar `.ctl` file) is often stronger evidence than a totals table computed downstream, because the sender wrote it:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c07.svg?v=4" alt="Terminal, bash: dataranger totals --from-trailer payments_20261101.csv --trailer-date ">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger totals --from-trailer payments_20261101.csv --trailer-date 2026-11-01 \
     --trailer-record-type-field 0 --trailer-record-type-value TRL \
     --trailer-count-field 1 --trailer-amount-field 2 --out control_totals.csv
 ```
 
+</details>
+
 `--trailer-count-field`/`--trailer-amount-field` are 0-based field positions; give `start:end` (for example `3:9`) instead of a plain index to read fixed-width files by character slice rather than by delimiter. Add `--trailer-record-type-field`/`--trailer-record-type-value` when the trailer line is marked (for example a leading `TRL`); without them, the file's (or sidecar's) last non-blank line is read as the trailer. Add `--compare-to computed_totals.csv` to also check the trailer's own numbers against totals computed from the landed rows — a disagreement there is reported as an error and nothing is written, independently of anything `patrol` checks against the warehouse. See [examples/trailers](examples/trailers/) for a worked fixed-width and delimited example.
 
 ## Flagging undocumented tables and columns
 
 `patrol` also checks how much of the source is actually documented — column and table descriptions and owners — alongside the data itself:
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c08.svg?v=4" alt="Terminal, bash: dataranger patrol --dbt-model fct_payments            # reads descript">
+
+<details><summary>Copy as text</summary>
 
 ```bash
 dataranger patrol --dbt-model fct_payments            # reads descriptions from the dbt manifest
@@ -206,16 +256,24 @@ dataranger patrol --db warehouse.duckdb --table payments --ref-table customers \
     # reads `comment on table`/`comment on column` from DuckDB, or INFORMATION_SCHEMA comments on Snowflake
 ```
 
+</details>
+
 The summary prints a coverage line ("definitions: 14 of 19 columns") and the dashboard shows the same figure alongside any table missing a description or an owner; `metadata.csv` in the report folder has one row per table. Pass `--skip-metadata-check` to turn this off.
 
 ## Your runbooks, next to the incident
 
 Many teams keep their fix procedures in Word and PDF documents. When DataRanger hands an incident to a person, it can show the part of those documents that covers it:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c09.svg?v=4" alt="Terminal, bash: dataranger patrol --db warehouse.duckdb --table gold.payments --ref-ta">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger patrol --db warehouse.duckdb --table gold.payments --ref-table gold.customers \
   --manifest-table gold.control_totals --runbooks ./sops
 ```
+
+</details>
 
 `--runbooks` reads the `.docx`, `.pdf`, `.md` and `.txt` files in the folder, splits them into sections, and adds up to three matching sections to every incident that needs a person. The report shows them under "From your runbooks", as written, with the file, heading and page. `incidents.csv` gets a `runbook` column naming the best match, the Markdown summary and `--json` list the matches, and the MCP patrol tools take a `runbooks_dir` and return the sections so an assistant can quote them.
 
@@ -230,6 +288,10 @@ A sample folder is in [`examples/runbooks`](examples/runbooks); from a clone of 
 
 A runbook often says when not to act: nobody touches the table during month-end close, or anything large goes to finance. Put those rules in a playbook and DataRanger holds to them:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c10.svg?v=4" alt="Terminal, yaml: # playbook.yml">
+
+<details><summary>Copy as text</summary>
+
 ```yaml
 # playbook.yml
 restrictions:
@@ -243,9 +305,17 @@ restrictions:
   - escalate_if_amount_changed_over: 1000000
 ```
 
+</details>
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c11.svg?v=4" alt="Terminal, bash: dataranger patrol ... --playbook playbook.yml">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 dataranger patrol ... --playbook playbook.yml
 ```
+
+</details>
 
 A restriction can only turn an automatic fix into an escalation, never the reverse, so the worst a wrong rule can do is ask a person. A fix held this way stays out of `fixed_version.csv`; the report says the fix was proven and names the rule that held it, and `audit.jsonl`, `--json`, the Markdown summary and the MCP tools (`playbook`) carry the same. A playbook with a mistake stops the patrol before it reads any data, naming the entry at fault. `.json` playbooks need nothing extra; `.yml` needs `pip install "dataranger[runbooks]"`. A sample is in [`examples/runbooks/playbook.yml`](examples/runbooks/playbook.yml). Mapping a problem to a preferred fix is not built yet (#124).
 
@@ -269,17 +339,23 @@ Keep your tests: they catch problems DataRanger is not designed for, such as a n
 contract. Use DataRanger for the night-shift part, where something has to decide whether a fix is
 safe to apply without waking anyone up.
 
-## Where it runs
+## Integrations
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/runs-where-your-data-lives.jpg" alt="DataRanger reads from Snowflake, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent" width="820">
+  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/runs-where-your-data-lives.jpg?v=4" alt="DataRanger reads from Snowflake, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent" width="820">
 </p>
 
 DataRanger reads from Snowflake, Postgres, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent. Whatever the source, a patrol is three `SELECT` statements: nothing is written back.
 
 To run it on a schedule, see the [GitHub Actions example](examples/scheduled/README.md) and the [Airflow DAG example](examples/airflow/README.md).
 
-## Snowflake
+
+<details>
+<summary><b>Snowflake</b> &nbsp;·&nbsp; read-only, three SELECT statements</summary>
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c12.svg?v=4" alt="Terminal, bash: pip install 'dataranger[snowflake]'">
+
+<details><summary>Copy as text</summary>
 
 ```bash
 pip install "dataranger[snowflake]"
@@ -287,6 +363,8 @@ dataranger patrol --snowflake --table ANALYTICS.GOLD.PAYMENTS --ref-table ANALYT
     --manifest-table ANALYTICS.OPS.CONTROL_TOTALS --key payment_id --reference customer_id \
     --date booking_date --segment channel --amount amount --days 45
 ```
+
+</details>
 
 DataRanger runs three `SELECT` statements and nothing else, so a read-only role is enough and the warehouse is never modified. It selects only the mapped columns, and `--days` limits both the facts and the control totals, so a patrol costs a few seconds of a small warehouse. Use at least 30 days so the checks have a baseline. Queries carry the query tag `dataranger`, so they are easy to find in query history.
 
@@ -297,7 +375,14 @@ Credentials are read from where you already keep them; DataRanger stores nothing
 
 Column names are matched without regard to case, so `--key payment_id` finds `PAYMENT_ID`. To try it on a trial account with demo data, follow [examples/snowflake](examples/snowflake/).
 
-## Postgres
+</details>
+
+<details>
+<summary><b>Postgres</b> &nbsp;·&nbsp; read-only, same patrol</summary>
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c13.svg?v=4" alt="Terminal, bash: pip install 'dataranger[postgres]'">
+
+<details><summary>Copy as text</summary>
 
 ```bash
 pip install "dataranger[postgres]"
@@ -307,17 +392,26 @@ dataranger patrol --postgres --table transactions --ref-table customers \
     --date txn_date --segment channel --amount amount --days 45
 ```
 
+</details>
+
 The DSN comes from an environment variable, never from a flag, so a password does not land in shell history or a job log. `DATARANGER_POSTGRES_URL` is the default; `--postgres PATROL_DSN` reads the variable named there instead, which is how two environments can coexist. An unset variable is one line naming it, not a traceback.
 
 The session is opened with `default_transaction_read_only=on`, so a write is refused by the server even for a superuser. DataRanger runs three `SELECT` statements and nothing else, selects only the mapped columns, and pushes `--days` into the facts and control-totals queries, so a partitioned table is read only for the window. Table names may be qualified, such as `public.transactions`.
 
 One difference from the other sources: Postgres has no comment-based metadata reader here, so the metadata check that `--db` and `--snowflake` run is skipped on this path.
 
-## dbt
+</details>
+
+<details>
+<summary><b>dbt</b> &nbsp;·&nbsp; patrol the table behind a model</summary>
 
 Patrol the table behind a dbt model. DataRanger reads dbt's `target/manifest.json` to find the table and `profiles.yml` to connect (DuckDB, Snowflake and Postgres targets, and BigQuery as experimental), then queries the warehouse itself; it does not run dbt.
 
 Keep the column mapping with the model:
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c14.svg?v=4" alt="Terminal, yaml: models:">
+
+<details><summary>Copy as text</summary>
 
 ```yaml
 models:
@@ -332,11 +426,19 @@ models:
         amount: amount
 ```
 
+</details>
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c15.svg?v=4" alt="Terminal, bash: pip install 'dataranger[dbt]'        # add the snowflake, postgres or ">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 pip install "dataranger[dbt]"        # add the snowflake, postgres or bigquery extra for those targets
 dbt build
 dataranger patrol --dbt-model fct_payments --days 45
 ```
+
+</details>
 
 When `meta` doesn't set `key`, a `unique` test on one column of the model gives it. When it doesn't set `reference`, a `relationships` test gives the reference column, `ref_model` and `ref_key`. If a model has two such tests, DataRanger doesn't guess: it keeps the default and says which setting to add.
 
@@ -344,9 +446,16 @@ Flags such as `--key` or `--dbt-ref-model` override the `meta` block (and the te
 
 The BigQuery target is experimental: so far it has only run against a stand-in client. BigQuery bills by bytes scanned, so use `--days` to keep the scan small; without it a patrol reads the whole table. If the profile sets `maximum_bytes_billed`, every query carries that cap and BigQuery refuses a query that would scan more.
 
-## GitHub Action
+</details>
+
+<details>
+<summary><b>GitHub Action</b> &nbsp;·&nbsp; patrol on a schedule or in a pull request</summary>
 
 Run a patrol in CI, after a load or on a schedule. The action writes the result to the job summary, uploads the report, and fails the job when an incident needs a person.
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c16.svg?v=4" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.4">
+
+<details><summary>Copy as text</summary>
 
 ```yaml
 - uses: akshaysharma1088/dataranger@v0.9.4
@@ -366,7 +475,13 @@ Run a patrol in CI, after a load or on a schedule. The action writes the result 
     SNOWFLAKE_WAREHOUSE: XS
 ```
 
+</details>
+
 After `dbt build`, one line is enough when the mapping is in the model's `meta` block:
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c17.svg?v=4" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.4">
+
+<details><summary>Copy as text</summary>
 
 ```yaml
 - uses: akshaysharma1088/dataranger@v0.9.4
@@ -374,19 +489,34 @@ After `dbt build`, one line is enough when the mapping is in the model's `meta` 
     dbt-model: fct_payments
 ```
 
+</details>
+
 The same inputs work for DuckDB (`db`, `table`, `ref-table`, `manifest-table`) and files (`facts-file`, `ref-file`, `manifest-file`). Set `fail-on-escalate: "false"` to report without failing. The outputs `incidents`, `auto-fixed`, `no-action`, `escalate` and `report` are available to later steps. All inputs are listed in [action.yml](action.yml).
 
-## Use it from an AI agent (MCP)
+</details>
+
+<details>
+<summary><b>AI agents (MCP)</b> &nbsp;·&nbsp; read-only tools for your coding agent</summary>
 
 Agents now change pipelines and query data on their own. DataRanger can run as an [MCP](https://modelcontextprotocol.io) server, so an agent can check a table before it trusts it, and hand anything it cannot prove to a person.
 
 With [uv](https://docs.astral.sh/uv/) there is nothing to install first. Claude Code:
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c18.svg?v=4" alt="Terminal, bash: claude mcp add dataranger -- uvx dataranger mcp">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 claude mcp add dataranger -- uvx dataranger mcp
 ```
 
+</details>
+
 Claude Desktop, Cursor or VS Code (add to the client's MCP config):
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c19.svg?v=4" alt="Terminal, json: {">
+
+<details><summary>Copy as text</summary>
 
 ```json
 {
@@ -395,6 +525,8 @@ Claude Desktop, Cursor or VS Code (add to the client's MCP config):
   }
 }
 ```
+
+</details>
 
 Or `pip install dataranger` and use `dataranger mcp` as the command. DataRanger is listed in the [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.akshaysharma1088/dataranger`.
 
@@ -421,13 +553,21 @@ Try asking your agent: *"Use DataRanger to run the demo and tell me which partit
 
 Prebuilt images, one per release, on the [GitHub Container Registry](https://github.com/akshaysharma1088/dataranger/pkgs/container/dataranger):
 
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c20.svg?v=4" alt="Terminal, bash: docker run --rm -i ghcr.io/akshaysharma1088/dataranger:latest">
+
+<details><summary>Copy as text</summary>
+
 ```bash
 docker run --rm -i ghcr.io/akshaysharma1088/dataranger:latest
 ```
 
+</details>
+
 Runs DataRanger as the same MCP server over stdio, for hosts that run tools in a container rather
 than a local Python environment. Pin a version instead of `latest` with
 `ghcr.io/akshaysharma1088/dataranger:v0.9.4`, and so on for any tagged release.
+
+</details>
 
 ## What data leaves your machine
 
@@ -460,7 +600,8 @@ On DQ-Repair (250 synthetic instances, 6,600 incidents, 100 calibration and test
 
 These are benchmark numbers on synthetic data, not results from a production system. The full write-up, with language models as proposers, TPC-DS, drift, cost, the Hospital, Flights and Beers datasets, the limits of the guarantee and how to reproduce every table, is in [docs/benchmarks.md](https://github.com/akshaysharma1088/dataranger/blob/main/docs/benchmarks.md).
 
-## Cost and scale
+<details>
+<summary><b>Cost and scale</b> &nbsp;·&nbsp; how patrol time grows with table size</summary>
 
 Measured locally on synthetic DuckDB payments tables (30 daily partitions, 5 segments), running each configuration 3 times in isolated child subprocesses and reporting medians. See [benchmarks/scale/](benchmarks/scale/README.md) to reproduce.
 
@@ -501,6 +642,8 @@ Pass `--days N` (for example `--days 7` or `--days 30`) on routine patrols to bo
 - **Not pushed down for `patrol --db` / file patrols (`from_duckdb` and `from_files` in `src/dataranger/patrol.py:251-284`):** Both run `SELECT *` into pandas DataFrames in memory first, and `cli.py:412` applies `--days` afterward via `sql.filter_days` (`src/dataranger/connectors/sql.py:100-106`). That is why `Load` stayed ~1.33 s and peak RSS stayed ~2.1 GB even with `--days 7`.
 - **In-memory patrol stages (`src/dataranger/bench/detect.py`, `src/dataranger/repair/agent.py`, `src/dataranger/patrol.py`):** `detect()` runs DuckDB SQL aggregations on an in-memory connection over the already-loaded DataFrame, while `Monitors`, per-partition reconciliation, candidate fix simulation, invariant checks, `fixed = t.copy()`, and `fixed_version.csv` export all run in pandas/Python memory.
 
+</details>
+
 ## Questions? Ask Ranger Zero
 
 The [documentation site](https://akshaysharma1088.github.io/dataranger/) has a helper in the corner of every page. Ask how to
@@ -510,7 +653,7 @@ the passage that answers it with a link to the page.
 He is not a language model. He searches the docs in your browser, so there is no server and no key, and nothing you type is
 sent anywhere. When the docs do not cover a question he says so and points you to the FAQ and GitHub.
 
-![Ranger Zero answering a question on the documentation site](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/ask-ranger-zero.gif)
+![Ranger Zero answering a question on the documentation site](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/ask-ranger-zero.gif?v=4)
 
 ## Contributing
 
@@ -525,3 +668,7 @@ See `CITATION.cff`. Archived on Zenodo: [10.5281/zenodo.23787418](https://doi.or
 ## License
 
 MIT
+
+<p align="center">
+  <a href="https://pypi.org/project/dataranger/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/cta-dark.svg?v=4"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/cta.svg?v=4" alt="Fix what you can prove. Ask a person for the rest. pip install dataranger" width="900"></picture></a>
+</p>
