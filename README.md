@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/banner.svg" alt="DataRanger patrols your data, fixes what it can prove, and calls you for the rest." width="820">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/hero-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/hero.svg" width="100%" alt="DataRanger. Your pipeline recovered. Is your data actually correct? DataRanger tests every candidate fix against the source control totals and applies only what it can verify."></picture>
 </p>
 
 <!-- mcp-name: io.github.akshaysharma1088/dataranger -->
@@ -23,13 +23,13 @@
 </p>
 
 <p align="center">
-DataRanger finds data-quality incidents, tests every candidate fix on a copy against the source's control
-totals, and applies only the fixes it can prove. Everything else goes to a person, with the evidence attached.
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/stats.svg" width="100%" alt="Share of incidents that ended with a wrong fix applied: rules engine 31.1 percent, agent checked by monitors 23.8 percent, DataRanger 0.56 percent, on synthetic data"></picture>
 </p>
 
+<p align="center"><sub>Synthetic benchmark, not a production result. The agent here is template-based, not a language model. DataRanger's 0.56% is calibrated for a 1% target. <a href="docs/benchmarks.md">Method and limits</a>.</sub></p>
+
 <p align="center">
-On the DQ-Repair benchmark, a rules engine left wrong data behind in 31% of incidents and an agent checked
-only by monitors in 24%. <b>DataRanger kept it under 1%</b> while handling 59% of incidents without a person.
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/how.svg" width="100%" alt="How a patrol works: detect, verify, decide"></picture>
 </p>
 
 ## See it in a minute
@@ -41,7 +41,9 @@ dataranger demo
 
 The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add `--open` to have it open the dashboard for you when it finishes.
 
-<p align="center"><sub>Works with Snowflake · Postgres · dbt · DuckDB · CSV, Parquet and JSON Lines files · GitHub Actions · MCP</sub></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works-dark.svg"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works.svg" width="100%" alt="Works with Snowflake, Postgres, dbt, DuckDB, CSV and Parquet files, GitHub Actions and MCP"></picture>
+</p>
 
 ![Installing DataRanger, running the demo, and opening a fixed incident in the report](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/demo.gif)
 

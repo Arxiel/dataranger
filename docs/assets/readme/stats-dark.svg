@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Share of incidents that ended with a wrong fix applied on the DQ-Repair benchmark: rules engine 31.1 percent, agent checked by monitors 23.8 percent, DataRanger 0.56 percent. Synthetic data."><style>
+@keyframes light{0%{opacity:.18;transform:scale(.6)}7%{opacity:1;transform:scale(1.25)}13%,88%{opacity:1;transform:scale(1)}100%{opacity:.18;transform:scale(.6)}}
+@keyframes scan{0%{transform:translateX(0);opacity:1}62%{transform:translateX(1096px);opacity:1}66%,100%{transform:translateX(1096px);opacity:0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes flow{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+.n{transform-box:fill-box;transform-origin:center;animation:light 8s ease-in-out infinite}
+.sc{animation:scan 8s linear infinite}
+.pl{animation:pulse 2s ease-in-out infinite}
+.gr{transform-box:fill-box;transform-origin:left center;animation:grow 1.2s .3s ease-out both}
+.rs{animation:rise .8s ease-out both}
+.fl{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.n{opacity:1}}
+</style>
+
+<text x="48" y="48" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F6F3">How often a wrong fix was left in the data</text>
+<text x="48" y="74" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9DB3A9">DQ-Repair benchmark: 6,600 synthetic incidents across 250 instances. DataRanger applied 59% of fixes without a person.</text><g transform="translate(48 92)"><g class="rs" style="animation-delay:0.0s"><rect width="364" height="176" rx="18" fill="#10201A" stroke="#1F3A2F" stroke-width="2"/>
+<text x="26" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#FF6B70">31.1%</text>
+<text x="26" y="104" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F1F6F3">Rules engine</text>
+<text x="26" y="128" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9DB3A9">default fix for every alert</text>
+<rect x="26" y="146" width="312" height="8" rx="4" fill="#1F3A2F"/><rect class="gr" x="26" y="146" width="312.0" height="8" rx="4" fill="#FF6B70"/></g></g><g transform="translate(436 92)"><g class="rs" style="animation-delay:0.15s"><rect width="364" height="176" rx="18" fill="#10201A" stroke="#1F3A2F" stroke-width="2"/>
+<text x="26" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#F0B93A">23.8%</text>
+<text x="26" y="104" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F1F6F3">Agent checked by monitors</text>
+<text x="26" y="128" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9DB3A9">template agent, monitor-approved</text>
+<rect x="26" y="146" width="312" height="8" rx="4" fill="#1F3A2F"/><rect class="gr" x="26" y="146" width="238.8" height="8" rx="4" fill="#F0B93A"/></g></g><g transform="translate(824 92)"><g class="rs" style="animation-delay:0.3s"><rect width="364" height="176" rx="18" fill="#16382C" stroke="#4FD39A" stroke-width="2"/>
+<text x="26" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#4FD39A">0.56%</text>
+<text x="26" y="104" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#F1F6F3">DataRanger</text>
+<text x="26" y="128" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#9DB3A9">verified against source totals, 1% target</text>
+<rect x="26" y="146" width="312" height="8" rx="4" fill="#1F3A2F"/><rect class="gr" x="26" y="146" width="5.6" height="8" rx="4" fill="#4FD39A"/></g></g></svg>
