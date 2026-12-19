@@ -12,7 +12,7 @@
 .rs{animation:rise .8s ease-out both}
 .fl{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.n{opacity:1}}
-</style>
+</style><rect width="1200" height="300" rx="20" fill="#0B1512"/>
 
 <text x="48" y="48" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F1F6F3">How often a wrong fix was left in the data</text>
 <text x="48" y="74" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#9DB3A9">DQ-Repair benchmark: 6,600 synthetic incidents across 250 instances. DataRanger applied 59% of fixes without a person.</text><g transform="translate(48 92)"><g class="rs" style="animation-delay:0.0s"><rect width="364" height="176" rx="18" fill="#10201A" stroke="#1F3A2F" stroke-width="2"/>
