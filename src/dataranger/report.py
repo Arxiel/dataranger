@@ -132,7 +132,9 @@ const KIND = {'auto-fixed':'fixed','no action needed':'benign','escalate':'escal
 const LABEL = {fixed:'Fixed and proven', benign:'Checked, left alone', escalate:'Needs you', open:'Still waiting on late data'};
 function parse(fx){const m=/^(\w+)\((.*)\)$/.exec(fx||'');if(!m)return{a:fx,p:{}};const p={};
  m[2].split(', ').filter(Boolean).forEach(kv=>{const i=kv.indexOf('=');p[kv.slice(0,i)]=kv.slice(i+1)});return{a:m[1],p}}
-const fixName = fx=>{const {a,p}=parse(fx);return (FIX[a]||(()=>fx))(p)};
+const stepName = fx=>{const {a,p}=parse(fx);return (FIX[a]||(()=>fx))(p)};
+// A composite fix is stored as "step then step" (Fix.__str__); name every step, not only the first.
+const fixName = fx=>String(fx??'').split(' then ').map((s,i)=>{const n=stepName(s);return i?n.charAt(0).toLowerCase()+n.slice(1):n}).join(', then ');
 const esc = t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct = r=>r===null||r===undefined?'n/a':(!isFinite(r)?'breaks a rule':(r*100).toFixed(r<0.001?3:2)+'%');
 const fmtDate = s=>s?new Date(s+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}):'Whole table';

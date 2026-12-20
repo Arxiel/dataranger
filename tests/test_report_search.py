@@ -358,3 +358,30 @@ Promise.all(files.map(async ([name, blob]) => [name, await blob.text()]))
     assert list(csv.reader(io.StringIO(fixed[1], newline=""))) == [
         header, ["2026-10-28", "scale_shift; reconcile_gap", "auto-fixed", awkward, "auto", "0", *first_hit],
     ]
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not available")
+def test_two_step_fix_is_named_step_by_step_not_as_its_first_step():
+    two_step = "dedupe(key=txn_id) then dedupe_business()"
+    incident = {
+        "partition": "2026-11-23",
+        "decision": "escalate",
+        "detectors": ["duplicate_keys", "duplicate_rows", "reconcile_gap"],
+        "table_level": False,
+        "context": {"alerts": [{"detector": "duplicate_keys", "extra_rows": 20}], "channels": {}},
+        "chosen": {"fix": two_step, "residual": 0.0, "tier": "auto"},
+        "candidates": [
+            {"fix": "dedupe(key=txn_id)", "residual": 0.0, "tier": "auto", "table_fingerprint": "41d3ff22be"},
+            {"fix": two_step, "residual": 0.0, "tier": "auto", "table_fingerprint": "41d3ff22be"},
+        ],
+    }
+    _run_dashboard("""
+const html = els.detail.innerHTML;
+const single = 'Remove duplicate keys, keep the first copy';
+const both = single + ', then remove rows re-sent under new keys';
+assert(fixName('dedupe(key=txn_id)') === single, 'single step: ' + fixName('dedupe(key=txn_id)'));
+assert(fixName('%s') === both, 'two steps: ' + fixName('%s'));
+assert(html.includes('<td>' + single + '<div'), 'single-step row is labelled');
+assert(html.includes('<td>' + both + ' <span class="badge'), 'two-step row names both steps and is chosen');
+assert(html.includes('Approve: ' + both.toLowerCase()), 'approve button names both steps');
+""" % (two_step, two_step), incidents=[incident])
