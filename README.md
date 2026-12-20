@@ -48,7 +48,7 @@ To copy: `pip install dataranger && dataranger demo`
 The demo patrols a sample payments table with planted problems and writes a report you open in a browser. It runs locally in a few seconds, with no account or API key. Add `--open` to have it open the dashboard for you when it finishes.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works-dark.svg?v=5"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works.svg?v=5" width="100%" alt="Works with Snowflake, Postgres, MySQL and MariaDB, dbt, DuckDB, CSV and Parquet files, GitHub Actions and MCP"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works-dark.svg?v=6"><img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/works.svg?v=6" width="100%" alt="Works with Snowflake, Postgres, MySQL and MariaDB, SQLite, dbt, DuckDB, CSV and Parquet files, GitHub Actions and MCP"></picture>
 </p>
 
 ![Installing DataRanger, running the demo, and opening a fixed incident in the report](https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/demo.gif?v=4)
@@ -346,7 +346,7 @@ safe to apply without waking anyone up.
   <img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/runs-where-your-data-lives.jpg?v=4" alt="DataRanger reads from Snowflake, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent" width="820">
 </p>
 
-DataRanger reads from Snowflake, Postgres, MySQL and MariaDB, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent. Whatever the source, a patrol is three `SELECT` statements: nothing is written back.
+DataRanger reads from Snowflake, Postgres, MySQL and MariaDB, SQLite, dbt models, DuckDB and files, and runs from the command line, a GitHub Action or an AI agent. Whatever the source, a patrol is three `SELECT` statements: nothing is written back.
 
 To run it on a schedule, see the [GitHub Actions example](examples/scheduled/README.md) and the [Airflow DAG example](examples/airflow/README.md).
 
@@ -428,6 +428,8 @@ The session runs `SET SESSION TRANSACTION READ ONLY` before the first query, so 
 
 <details>
 <summary><b>SQLite</b> &nbsp;·&nbsp; read-only, same patrol</summary>
+
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c22.svg?v=4" alt="Terminal, bash: dataranger patrol --sqlite shop.db --table transactions --ref-table customers \">
 
 <details><summary>Copy as text</summary>
 
