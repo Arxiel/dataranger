@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.9.6 (2026-12-21)
 
-- **Trace which input rows a fix kept or removed with `patrol --row-id`.** Name a column that identifies each input row and `fixed_version.csv` keeps it, while each auto-fixed incident in `audit.jsonl` lists the row IDs kept and removed for every transaction that lost a row. The column is carried along after the decision is made, so it changes no decision and no other output column. It works with `--facts-file` and `--db` sources. See "Tracing which input rows a fix kept or removed" in `docs/guide.md`.
+Two changes: DataRanger can total a Snowflake table without pulling its rows, and a patrol can tell you which of your own input rows each fix kept or removed. The detection and repair engine is unchanged: upgrading changes no decision.
+
+- **`totals --snowflake` computes control totals inside Snowflake** (#105, #254, contributed by @YJuDeAd). The totals are built with one aggregate SELECT that runs in the warehouse, so only the per-day result rows come back instead of the table. `--days` is accepted only with `--snowflake`; with any other source it now stops with a clear error instead of being ignored.
+- **Trace which input rows a fix kept or removed with `patrol --row-id`** (#260, #261). Name a column that identifies each input row and `fixed_version.csv` keeps it, while each auto-fixed incident in `audit.jsonl` lists the row IDs kept and removed for every transaction that lost a row. The column is carried along after the decision is made, so it changes no decision and no other output column. It works with `--facts-file` and `--db` sources. See "Tracing which input rows a fix kept or removed" in `docs/guide.md`.
 
 ## 0.9.5 (2026-12-21)
 
