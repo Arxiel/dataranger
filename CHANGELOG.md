@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Trace which input rows a fix kept or removed with `patrol --row-id`.** Name a column that identifies each input row and `fixed_version.csv` keeps it, while each auto-fixed incident in `audit.jsonl` lists the row IDs kept and removed for every transaction that lost a row. The column is carried along after the decision is made, so it changes no decision and no other output column. It works with `--facts-file` and `--db` sources. See "Tracing which input rows a fix kept or removed" in `docs/guide.md`.
+
 ## 0.9.5 (2026-12-21)
 
 Three more places DataRanger can read from: MySQL and MariaDB, SQLite files and Excel workbooks. The dashboard explains two-step fixes and repeated results, and a clean patrol now closes its PagerDuty alert. All 13 changes below came from outside contributors.

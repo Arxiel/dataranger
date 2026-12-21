@@ -117,6 +117,23 @@ A restriction can only turn an automatic fix into an escalation, never the rever
 
 Sometimes two different repairs both reconcile perfectly against the source's control totals but leave the table in different states — for example, deduplicating a true duplicate key by keeping the first copy versus the latest, when the two copies agree on amount (so either choice passes every reconciliation check) but disagree on some other column. DataRanger can't tell which is right from the totals alone, so by default it escalates rather than silently picking one; the patrol console shows the competing fixes side by side. Pass `--allow-ambiguous-autofix` to restore the old behavior of picking the smallest change outright.
 
+## Tracing which input rows a fix kept or removed
+
+When a fix removes rows, you may need to know which of your input rows went. Give `patrol` a column that identifies each row, such as a row number or a load ID:
+
+```bash
+dataranger patrol --facts-file payments.csv --ref-file customers.csv --manifest-file control_totals.csv \
+  --row-id row_id --out report/
+```
+
+`fixed_version.csv` then keeps that column at the end, and each auto-fixed incident in `audit.jsonl` gets a `row_trace` that lists, for every transaction that lost a row, the row IDs it kept and the row IDs it removed:
+
+```json
+{"rows_dropped": 1, "transactions": [{"txn_id": "t1002", "kept": ["r02"], "dropped": ["r03"]}]}
+```
+
+The ID column is carried along after DataRanger has decided, so it never changes a decision or any other column of the output. It works with `--facts-file` and `--db` sources, and the IDs do not have to be unique, though they are only useful for tracing if they are. A fix that reloads a partition from the source reports `replaced_from_source`, because those rows come from the source and have no input row ID.
+
 ## How DataRanger compares
 
 DataRanger does not replace your tests or monitoring. It picks up where they stop: at the fix.

@@ -162,6 +162,10 @@ def build_parser() -> argparse.ArgumentParser:
     pt.add_argument("--segment", default=None, help="segment column, such as channel (default: channel)")
     pt.add_argument("--category", default=None, help="optional categorical column")
     pt.add_argument("--amount", default=None, help="amount column (default: amount)")
+    pt.add_argument("--row-id", default=None, metavar="COLUMN", help=(
+        "an input column that identifies each row (a row number, a load ID). It is carried into "
+        "fixed_version.csv and audit.jsonl lists which row IDs each fix kept or removed. It never "
+        "changes a decision. File and DuckDB sources only"))
     pt.add_argument("--days", type=int, default=None, help="patrol only the last N days (recommended for warehouses)")
     pt.add_argument("--threshold", type=gate_threshold, default=None,
                     help="gate threshold, from 0 to 0.5 (default: benchmark-calibrated)")
@@ -437,7 +441,9 @@ def main(argv=None):
                          "or --facts-file/--ref-file/--manifest-file, or --dbt-model")
         given = {"key": args.key, "reference": args.reference, "date": args.date, "segment": args.segment,
                  "category": args.category, "amount": args.amount, "ref_key": args.ref_key}
-        mp = Mapping(**{"category": None, **{k: v for k, v in given.items() if v is not None}})
+        if args.row_id and not (any(file_given) or args.db):
+            parser.error("patrol: --row-id works with --facts-file or --db sources only")
+        mp = Mapping(**{"category": None, "row_id": args.row_id, **{k: v for k, v in given.items() if v is not None}})
         dbt_lateness = None
         meta_report = None
         try:
