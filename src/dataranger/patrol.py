@@ -33,6 +33,10 @@ DEFAULT_LAMBDA = 0.0135
 
 INTERNAL = ("txn_id", "customer_id", "txn_date", "channel", "category", "amount")
 
+# Internal name for the optional input-row ID column (`--row-id`). It rides along with the rows
+# through the fixes but is never shown to the detectors, so it cannot change a decision.
+ROW_ID = "__row_id"
+
 
 _WHOLE_NUMBER_TEXT = re.compile(r"(-?\d+)\.0\Z")
 
@@ -77,6 +81,7 @@ class Mapping:
     category: str | None = "category"
     amount: str = "amount"
     ref_key: str = "customer_id"
+    row_id: str | None = None
 
     def _require_columns(self, df: pd.DataFrame, required: list[tuple[str, str]], table_label: str) -> None:
         """Raise SystemExit if any mapped column is missing from *df*."""
@@ -100,6 +105,11 @@ class Mapping:
         ]
         if self.category:
             required.append((self.category, "--category"))
+        if self.row_id:
+            required.append((self.row_id, "--row-id"))
+            mapped = [self.key, self.reference, self.date, self.segment, self.amount, self.category]
+            if self.row_id in mapped:
+                raise SystemExit(f"--row-id {self.row_id!r} is also a mapped column; give a separate ID column")
         self._require_columns(df, required, "facts table")
         amount = df[self.amount]
         # An object column is not evidence of text: a column of Decimal amounts and an
@@ -165,6 +175,8 @@ class Mapping:
             m["category"] = self.category
         else:
             df = df.drop(columns=["category"])
+        if self.row_id and ROW_ID in df.columns:
+            m[ROW_ID] = self.row_id
         return df.rename(columns=m)
 
 
@@ -204,6 +216,8 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
     recs = run(case, retention_days=retention_days if source_facts is not None else -10**6,
               lateness_days=lateness_days)
     fixed = t.copy()
+    if mapping.row_id:  # carried through the fixes, never seen by the detectors or the gate
+        fixed[ROW_ID] = facts[mapping.row_id].reindex(t.index).to_numpy()
     for r in recs:
         if r.get("late_open"):
             r["decision"] = "still open"
@@ -228,10 +242,40 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
                     r.pop("applied", None)
                     r["restricted_by"] = {"restriction": held.number, "rule": held.describe()}
                 else:
+                    if ROW_ID in part.columns:
+                        r["row_trace"] = _trace(part, new)
                     fixed = pd.concat([fixed[fixed["txn_date"] != d], new], ignore_index=True)
         r["chosen"] = c
-    return PatrolResult(recs, mapping.to_user(fixed.sort_values(["txn_date", "txn_id"], ignore_index=True)),
+    order = ["txn_date", "txn_id"] + ([ROW_ID] if ROW_ID in fixed.columns else [])
+    return PatrolResult(recs, mapping.to_user(fixed.sort_values(order, ignore_index=True)),
                         days=[d.isoformat() for d in days], lam=lam, rows=len(t))
+
+
+def _trace(before: pd.DataFrame, after: pd.DataFrame) -> dict:
+    """Which input rows a fix kept and which it removed, by input row ID, for each transaction.
+
+    Only transactions that lost at least one row are listed. Rows a fix brought in from the source
+    (a reload) have no input row ID, so a reload is reported as `replaced_from_source` instead.
+    """
+    kept_ids = set(after[ROW_ID].dropna())
+    dropped = before[~before[ROW_ID].isin(kept_ids)]
+    changes = []
+    for txn, rows in dropped.groupby("txn_id", sort=True):
+        same = before[before["txn_id"] == txn]
+        changes.append({
+            "txn_id": _plain(txn),
+            "kept": [_plain(v) for v in same[ROW_ID][same[ROW_ID].isin(kept_ids)]],
+            "dropped": [_plain(v) for v in rows[ROW_ID]],
+        })
+    out = {"rows_dropped": int(len(dropped)), "transactions": changes}
+    if after[ROW_ID].isna().any():
+        out["replaced_from_source"] = True
+    return out
+
+
+def _plain(v):
+    """A JSON-friendly Python value for an ID read from a table."""
+    return v.item() if hasattr(v, "item") else v
 
 
 def _restricted(restrictions, table, day, rec, before: pd.DataFrame, after: pd.DataFrame):
