@@ -56,6 +56,9 @@ def print_summary(res, out, json_output=False, metadata_report=None, quiet=False
         held = [r for r in res.incidents if r.get("restricted_by")]
         if held:
             payload["held_by_playbook"] = [{"partition": r["partition"], "rule": r["restricted_by"]["rule"]} for r in held]
+        barred = [r for r in res.incidents if r.get("deletion_check", {}).get("scope", "IN_SCOPE") != "IN_SCOPE"]
+        if barred:
+            payload["held_by_allowed_deletions"] = [{"partition": r["partition"], **r["deletion_check"]} for r in barred]
         if any("runbooks" in r for r in res.incidents):
             payload["runbooks"] = [{"partition": r.get("partition") or "table-level",
                                     "matches": [{k: h[k] for k in ("file", "heading", "page")} for h in r["runbooks"]]}
@@ -70,6 +73,10 @@ def print_summary(res, out, json_output=False, metadata_report=None, quiet=False
     held = sum(bool(r.get("restricted_by")) for r in res.incidents)
     if held:
         print(f"{held} proven fix{'es were' if held != 1 else ' was'} held for a person by your playbook.")
+    barred = sum(r.get("deletion_check", {}).get("scope", "IN_SCOPE") != "IN_SCOPE" for r in res.incidents)
+    if barred:
+        print(f"{barred} proven fix{'es were' if barred != 1 else ' was'} held for a person because "
+              f"{'they' if barred != 1 else 'it'} would remove rows that are not on the allowed-deletions list.")
     if metadata_report is not None:
         print(metadata_report.coverage_line())
 
@@ -166,6 +173,10 @@ def build_parser() -> argparse.ArgumentParser:
         "an input column that identifies each row (a row number, a load ID). It is carried into "
         "fixed_version.csv and audit.jsonl lists which row IDs each fix kept or removed. It never "
         "changes a decision. File and DuckDB sources only"))
+    pt.add_argument("--allowed-deletions", default=None, metavar="FILE", help=(
+        "a CSV of the input rows a fix may remove, with the same column names as --row-id and --key. A proven "
+        "fix that would remove any other row goes to a person instead, and so does one whose row IDs cannot "
+        "show which rows go. It can only escalate a fix. Needs --row-id"))
     pt.add_argument("--days", type=int, default=None, help="patrol only the last N days (recommended for warehouses)")
     pt.add_argument("--threshold", type=gate_threshold, default=None,
                     help="gate threshold, from 0 to 0.5 (default: benchmark-calibrated)")
@@ -444,6 +455,8 @@ def main(argv=None):
                          "or --facts-file/--ref-file/--manifest-file, or --dbt-model")
         given = {"key": args.key, "reference": args.reference, "date": args.date, "segment": args.segment,
                  "category": args.category, "amount": args.amount, "ref_key": args.ref_key}
+        if args.allowed_deletions and not args.row_id:
+            parser.error("patrol: --allowed-deletions needs --row-id")
         if args.row_id and not (any(file_given) or args.db):
             parser.error("patrol: --row-id works with --facts-file or --db sources only")
         mp = Mapping(**{"category": None, "row_id": args.row_id, **{k: v for k, v in given.items() if v is not None}})
@@ -528,7 +541,16 @@ def main(argv=None):
                 rules = load(args.playbook)
             except ValueError as e:
                 raise SystemExit(f"patrol: {e}") from None
-        res = patrol(facts, refs, man, mp, lam=args.threshold if args.threshold is not None else DEFAULT_LAMBDA,
+        allowed = None
+        if args.allowed_deletions:
+            from . import deletions
+            try:
+                allowed = deletions.load(args.allowed_deletions, mp.key, mp.row_id)
+                deletions.validate(allowed, facts, mp.key, mp.row_id)
+            except ValueError as e:  # a list that cannot be trusted never lets a deletion through
+                allowed = deletions.UNUSABLE
+                print(f"patrol: {e}. Every fix that would remove rows will go to a person.", file=sys.stderr)
+        res = patrol(facts, refs, man, mp, allowed_deletions=allowed, lam=args.threshold if args.threshold is not None else DEFAULT_LAMBDA,
                      lateness_days=lateness_days, detect_ties=not args.allow_ambiguous_autofix,
                      restrictions=rules, table=table)
         if args.runbooks:

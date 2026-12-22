@@ -19,6 +19,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
+from . import deletions
 from ._excel import is_workbook, read_sheet
 from ._file_formats import INPUT_FORMATS
 from .bench.inject import Case
@@ -193,7 +194,7 @@ class PatrolResult:
 def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapping: Mapping,
            lam: float = DEFAULT_LAMBDA, source_facts: pd.DataFrame | None = None, retention_days: int = 14,
            lateness_days: int = 0, detect_ties: bool = True, restrictions: list | None = None,
-           table: str | None = None) -> PatrolResult:
+           table: str | None = None, allowed_deletions: set | None = None) -> PatrolResult:
     """Detect, propose, verify and gate. `manifest` has columns date, segment ('*' for the total), n, amount.
 
     `lateness_days` (issue #85): a day that is short of its control totals stays "still open" -- neither
@@ -202,7 +203,10 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
     fixes reconcile equally well but leave different data, instead of silently picking one; see
     `repair.gate.select`. `restrictions` (issue #125): a team's own rules for when a proven fix must still
     go to a person; they can only turn an automatic fix into an escalation. `table` is the table's name, for
-    restrictions that name one."""
+    restrictions that name one. `allowed_deletions` (issue #260): the (transaction, row ID) pairs a fix may
+    remove; a proven fix that would remove any other input row goes to a person. Needs `mapping.row_id`."""
+    if allowed_deletions is not None and not mapping.row_id:
+        raise SystemExit("--allowed-deletions needs --row-id, so each input row can be told apart")
     mapping.validate_facts(facts)
     mapping.validate_refs(refs)
     mapping.validate_manifest(manifest)
@@ -243,6 +247,14 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
                     r.pop("applied", None)
                     r["restricted_by"] = {"restriction": held.number, "rule": held.describe()}
                 else:
+                    if allowed_deletions is not None:
+                        scope, unauthorized = deletions.check(part, new, allowed_deletions, ROW_ID)
+                        r["deletion_check"] = {"scope": scope, "unauthorized_deletions": unauthorized}
+                        if scope != deletions.IN_SCOPE:  # the fix is proven, but it would remove a row nobody allowed
+                            r["decision"] = "escalate"
+                            r.pop("applied", None)
+                            r["chosen"] = c
+                            continue
                     if ROW_ID in part.columns:
                         r["row_trace"] = _trace(part, new)
                     fixed = pd.concat([fixed[fixed["txn_date"] != d], new], ignore_index=True)
