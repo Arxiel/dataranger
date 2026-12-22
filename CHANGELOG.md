@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.9 (2026-12-21)
+
+A small fix release. No decision, repair or output file changes.
 
 - **A control-totals file with no whole-day total now says which dates lack one** (#260). Each date needs a row with segment `*` next to its per-segment rows. A manifest that listed channels only stopped patrol with a raw `IndexError`; it now stops before any check runs and names the dates. Found by @pipavlo82 with a channel-only manifest.
 
