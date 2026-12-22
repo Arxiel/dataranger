@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **A control-totals file with no whole-day total now says which dates lack one** (#260). Each date needs a row with segment `*` next to its per-segment rows. A manifest that listed channels only stopped patrol with a raw `IndexError`; it now stops before any check runs and names the dates. Found by @pipavlo82 with a channel-only manifest.
+
 ## 0.9.8 (2026-12-21)
 
 One new opt-in rule for teams that need to control which input rows a fix may remove. Nothing changes unless you turn it on.

@@ -214,6 +214,14 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
     cust = refs.rename(columns={mapping.ref_key: "customer_id"})[["customer_id"]]
     man = mapping.totals_to_internal(manifest)
     days = sorted(pd.date_range(min(t["txn_date"]), max(t["txn_date"])).date)
+    with_totals = set(man.loc[man["channel"] == "*", "txn_date"])
+    no_total = [str(d) for d in days if d not in with_totals and (man["txn_date"] == d).any()]
+    if no_total:  # every day's check starts from its '*' row; without it the check cannot run at all
+        shown = ", ".join(no_total[:5]) + (f" and {len(no_total) - 5} more" if len(no_total) > 5 else "")
+        raise SystemExit(
+            f"control totals (manifest) have no '*' total row for {shown}. Each date needs one row "
+            f"with segment '*' (the whole day) next to its per-segment rows."
+        )
     src = mapping.to_internal(source_facts) if source_facts is not None else t.iloc[:0]
     inst = Instance(seed=0, size="user", days=days, customers=cust, source_txn=src)
     case = Case(instance=inst, source={"transactions": src, "customers": cust},
