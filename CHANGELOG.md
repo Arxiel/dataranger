@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.9.8 (2026-12-21)
 
-- **Hold fixes that would remove rows nobody allowed with `patrol --allowed-deletions FILE`** (#260). Give a CSV of the input rows that may be removed, with the same column names as `--row-id` and `--key`. A proven fix that would remove any other row, whose row IDs cannot show which rows go, or when the list itself cannot be used, is held for a person, and `audit.jsonl` records `deletion_check`. It can only escalate a fix, and nothing changes without the option. Suggested and specified with @pipavlo82. See "Holding fixes that would remove rows nobody allowed" in `docs/guide.md`.
+One new opt-in rule for teams that need to control which input rows a fix may remove. Nothing changes unless you turn it on.
+
+- **Hold fixes that would remove rows nobody allowed with `patrol --allowed-deletions FILE`** (#260, #267). Give a CSV of the input rows that may be removed, with the same column names as `--row-id` and `--key`. A proven fix that would remove any other row, whose row IDs cannot show which rows go, or when the list itself cannot be used, is held for a person, and `audit.jsonl` records `deletion_check`. It can only escalate a fix, and nothing changes without the option. Suggested and specified with @pipavlo82. See "Holding fixes that would remove rows nobody allowed" in `docs/guide.md`.
 
 ## 0.9.7 (2026-12-21)
 
