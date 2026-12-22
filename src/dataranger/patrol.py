@@ -10,6 +10,7 @@ Outputs, all next to each other in an output folder:
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import date
@@ -251,6 +252,17 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
                         days=[d.isoformat() for d in days], lam=lam, rows=len(t))
 
 
+def _finite_or_none(o):
+    """Strict JSON has no Infinity or NaN: a residual that could not be checked is written as null."""
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    if isinstance(o, dict):
+        return {k: _finite_or_none(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_finite_or_none(v) for v in o]
+    return o
+
+
 def _trace(before: pd.DataFrame, after: pd.DataFrame) -> dict:
     """Which input rows a fix kept and which it removed, by input row ID, for each transaction.
 
@@ -315,7 +327,7 @@ def write_outputs(res: PatrolResult, out: Path, title: str = "DataRanger patrol 
             clean = lambda c: {k: v for k, v in c.items() if k != "correct"} if c else c  # drop benchmark-only truth
             rec = {k: v for k, v in r.items() if k not in ("candidates", "kinds", "chosen")}
             rec |= {"chosen": clean(r.get("chosen")), "candidates": [clean(c) for c in r["candidates"]]}
-            f.write(json.dumps(rec, default=str) + "\n")
+            f.write(json.dumps(_finite_or_none(rec), default=str, allow_nan=False) + "\n")
     rows = []
     for r in res.incidents:
         chosen = r.get("chosen") or {}

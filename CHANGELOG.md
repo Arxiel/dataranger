@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **`audit.jsonl` is now strict JSON.** A residual that could not be checked against the control totals was written as a bare `Infinity`, which strict JSON readers reject. It is now `null`, and `calibrate` reads `null` as "could not be checked", so logs written by earlier versions still work. Found when an independent checker for `--row-id` traces refused the full log.
+
 ## 0.9.6 (2026-12-21)
 
 Two changes: DataRanger can total a Snowflake table without pulling its rows, and a patrol can tell you which of your own input rows each fix kept or removed. The detection and repair engine is unchanged: upgrading changes no decision.
