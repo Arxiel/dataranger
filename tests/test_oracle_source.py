@@ -226,6 +226,25 @@ def test_a_query_error_is_one_line_and_closes_the_connection():
     assert conn.closed
 
 
+@pytest.mark.parametrize("failures, succeeds", [(1, True), (ora.ATTEMPTS, False)])
+def test_a_table_changed_just_before_is_read_again_in_a_new_transaction(monkeypatch, failures, succeeds):
+    pauses, opened = [], []
+    monkeypatch.setattr(ora.time, "sleep", pauses.append)
+
+    def opener(params):
+        error = RuntimeError("ORA-01466: unable to read data") if len(opened) < failures else None
+        opened.append(FakeConnection(_frames(), error=error))
+        return opened[-1]
+
+    if succeeds:
+        assert len(ora.run_queries(["select 1"], {"url": URL}, opener=opener)) == 1
+    else:
+        with pytest.raises(ValueError, match="ORA-01466"):
+            ora.run_queries(["select 1"], {"url": URL}, opener=opener)
+    assert all(conn.closed for conn in opened)
+    assert pauses == [ora.RETRY_SECONDS] * (len(opened) - 1)
+
+
 def test_a_connection_error_keeps_the_cause_on_one_line():
     error = "DPY-6005: cannot connect to database.\n[Errno 111] Connection refused\nHelp: https://example.org"
     with pytest.raises(ValueError) as err:

@@ -8,6 +8,7 @@ that transaction is refused. Oracle ignores that protection for SYS: connect as 
 from __future__ import annotations
 
 import os
+import time
 from urllib.parse import unquote, urlsplit
 
 import pandas as pd
@@ -28,6 +29,12 @@ EXAMPLE = "oracle://user:password@host:1521/service_name"
 # URL query parameters, passed to the driver under the same name. `password` is read too, and scrubbed like
 # the one before the `@`; anything else is refused, so a typo is not silently ignored.
 QUERY_ARGS = ("protocol", "sid", "tcp_connect_timeout")
+
+# ORA-01466: a read-only transaction cannot read a table whose definition changed (CREATE, TRUNCATE, ALTER) at
+# or just after the transaction's start, and Oracle times this only to within a few seconds. A patrol that runs
+# right after a load can meet it, so it starts a new transaction after a pause.
+ATTEMPTS = 3
+RETRY_SECONDS = 5
 
 
 def url_from_env(name: str | None = None) -> str:
@@ -139,18 +146,21 @@ def _connect_error(e: Exception) -> str:
 
 def run_queries(queries, params: dict, opener=None) -> tuple:
     """Open a session, run the read-only queries and close it. Server errors come back as one readable line."""
-    try:
-        conn = (opener or connect)(params)
-    except SystemExit:
-        raise
-    except Exception as e:
-        raise ValueError(_scrub(f"could not connect to Oracle: {_connect_error(e)}", params)) from None
-    try:
-        return tuple(_frame(conn, q) for q in queries)
-    except Exception as e:
-        raise ValueError(_scrub(f"Oracle query failed: {_first_line(e)}", params)) from None
-    finally:
-        conn.close()
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            conn = (opener or connect)(params)
+        except SystemExit:
+            raise
+        except Exception as e:
+            raise ValueError(_scrub(f"could not connect to Oracle: {_connect_error(e)}", params)) from None
+        try:
+            return tuple(_frame(conn, q) for q in queries)
+        except Exception as e:
+            if "ORA-01466" not in str(e) or attempt == ATTEMPTS:
+                raise ValueError(_scrub(f"Oracle query failed: {_first_line(e)}", params)) from None
+        finally:
+            conn.close()
+        time.sleep(RETRY_SECONDS)
 
 
 def from_oracle(table: str, ref_table: str, manifest_table: str, mapping, days: int | None = None,

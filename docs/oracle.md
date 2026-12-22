@@ -7,7 +7,7 @@ dataranger patrol --oracle --table sales.transactions --ref-table sales.customer
   --manifest-table sales.control_totals --days 7
 ```
 
-The `dataranger[oracle]` extra installs [python-oracledb](https://python-oracledb.readthedocs.io/), used in its Thin mode, so no Oracle Client libraries are needed. Thin mode talks to Oracle Database 12.1 and later. DataRanger runs `SET TRANSACTION READ ONLY` and then three `SELECT` statements, so all three see the same snapshot. Only the mapped columns of the facts are selected. The connection names itself `dataranger` in the `MODULE` column of `V$SESSION`.
+The `dataranger[oracle]` extra installs [python-oracledb](https://python-oracledb.readthedocs.io/), used in its Thin mode, so no Oracle Client libraries are needed. Thin mode talks to Oracle Database 12.1 and later. DataRanger runs `SET TRANSACTION READ ONLY` and then three `SELECT` statements, so all three see the same snapshot. If a table was created, truncated or altered moments earlier, Oracle may answer `ORA-01466`; DataRanger then waits a few seconds and tries again in a new transaction. Only the mapped columns of the facts are selected. The connection names itself `dataranger` in the `MODULE` column of `V$SESSION`.
 
 ## Use a read-only user
 
