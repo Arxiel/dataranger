@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+Fixes for failures an outside tester met on their own files.
+
+- **A whole-number amount column no longer flags clean days** when the control totals carry `hash_total` (`--key`). `10` and `10.0` now hash as the same amount.
+- **Empty amounts no longer stop the patrol.** With `--key` it raised `AttributeError`, and a day with every amount empty raised `TypeError`.
+- **A short file no longer crashes** with `KeyError` when some weekday has no history.
+
 ## 0.9.9 (2026-12-21)
 
 A small fix release. No decision, repair or output file changes.
