@@ -125,6 +125,38 @@ def test_cli_refuses_the_option_without_row_id(tmp_path, capsys):
     assert "--allowed-deletions needs --row-id" in capsys.readouterr().err
 
 
-def test_cli_names_a_stale_allowed_row(tmp_path):
-    with pytest.raises(SystemExit, match="not in the facts table"):
-        _cli(tmp_path, "row_id,txn_id\nr9,t2\n")
+def test_a_list_that_cannot_be_used_sends_the_fix_to_review(tmp_path, capsys):
+    unusable = {"a stale row": "row_id,txn_id\nr9,t2\n", "a zero-byte file": "",
+                "the wrong columns": "id,transaction\nr3,t2\n"}
+    for name, text in unusable.items():
+        code, out = _cli(_fresh(tmp_path, name), text)
+        err = capsys.readouterr().err
+        assert code == 0 and "Every fix that would remove rows will go to a person" in err, name
+        rec = json.loads((out / "audit.jsonl").read_text().splitlines()[0])
+        assert rec["decision"] == "escalate" and rec["deletion_check"]["scope"] == "UNVERIFIABLE", name
+        assert len(pd.read_csv(out / "fixed_version.csv")) == 4, name
+
+
+def _fresh(tmp_path, name):
+    d = tmp_path / name.replace(" ", "_")
+    d.mkdir()
+    return d
+
+
+def test_a_missing_list_file_sends_the_fix_to_review(tmp_path, capsys):
+    _facts().to_csv(tmp_path / "facts.csv", index=False)
+    CUSTOMERS.to_csv(tmp_path / "refs.csv", index=False)
+    MANIFEST.to_csv(tmp_path / "man.csv", index=False)
+    code = main(["patrol", "--facts-file", str(tmp_path / "facts.csv"), "--ref-file", str(tmp_path / "refs.csv"),
+                 "--manifest-file", str(tmp_path / "man.csv"), "--row-id", "row_id", "--skip-metadata-check",
+                 "--allowed-deletions", str(tmp_path / "nope.csv"), "--out", str(tmp_path / "out")])
+    assert code == 0
+    assert "cannot be read" in capsys.readouterr().err
+    rec = json.loads((tmp_path / "out" / "audit.jsonl").read_text().splitlines()[0])
+    assert rec["deletion_check"]["scope"] == "UNVERIFIABLE"
+
+
+def test_an_unusable_list_leaves_a_fix_that_removes_nothing_alone():
+    before = _facts().assign(__row_id=lambda d: d["row_id"])
+    after = before.copy()
+    assert deletions.check(before, after, deletions.UNUSABLE, "__row_id") == (deletions.IN_SCOPE, [])

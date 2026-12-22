@@ -547,8 +547,9 @@ def main(argv=None):
             try:
                 allowed = deletions.load(args.allowed_deletions, mp.key, mp.row_id)
                 deletions.validate(allowed, facts, mp.key, mp.row_id)
-            except ValueError as e:
-                raise SystemExit(f"patrol: {e}") from None
+            except ValueError as e:  # a list that cannot be trusted never lets a deletion through
+                allowed = deletions.UNUSABLE
+                print(f"patrol: {e}. Every fix that would remove rows will go to a person.", file=sys.stderr)
         res = patrol(facts, refs, man, mp, allowed_deletions=allowed, lam=args.threshold if args.threshold is not None else DEFAULT_LAMBDA,
                      lateness_days=lateness_days, detect_ties=not args.allow_ambiguous_autofix,
                      restrictions=rules, table=table)
