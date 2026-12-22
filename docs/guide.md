@@ -134,6 +134,26 @@ dataranger patrol --facts-file payments.csv --ref-file customers.csv --manifest-
 
 The ID column is carried along after DataRanger has decided, so it never changes a decision or any other column of the output. It works with `--facts-file` and `--db` sources, and the IDs do not have to be unique, though they are only useful for tracing if they are. A fix that reloads a partition from the source reports `replaced_from_source`, because those rows come from the source and have no input row ID.
 
+## Holding fixes that would remove rows nobody allowed
+
+Totals can reconcile while the wrong copy of a duplicate survives. Row tracing shows which rows a fix removed. `--allowed-deletions` goes one step further and checks them before the fix runs. Give `patrol` a CSV of the input rows you have agreed may be removed, with the same column names as `--row-id` and `--key`:
+
+```csv
+row_id,transaction_id
+r03,t1002
+r07,t1005
+r11,t1008
+```
+
+```bash
+dataranger patrol --facts-file payments.csv --ref-file customers.csv --manifest-file control_totals.csv \
+  --key transaction_id --row-id row_id --allowed-deletions allowed.csv --out report/
+```
+
+A proven fix that would remove only listed rows runs as it does today. A fix that would remove any other row goes to a person instead, and `audit.jsonl` records `deletion_check` with the row IDs it would have removed without permission. If the row IDs cannot show which rows would go (a blank or repeated ID, or a fix that reloads rows from the source), the result is `UNVERIFIABLE` and a person decides as well. Each line allows removing exactly that row of that transaction, a file with only a header allows no deletions, and a line that names a row not in the facts table stops the patrol, so a stale list is noticed. The rule can only turn an automatic fix into an escalation. It never approves anything, and nothing changes when the option is not given.
+
+Example from the synthetic payments table in [#260](https://github.com/akshaysharma1088/dataranger/issues/260): two copies of one payment (`r02` and `r03`) give the same totals whichever one is kept, and the list allows removing only `r03`. With the original input order the dedupe keeps `r02` and runs. With the two copies swapped it would remove `r02`, so that day is held for a person and the table is left unchanged. Row tracing records what was removed. An independent checker can then compare the exported log with the same list, for example [ReceiptOS Checker](https://github.com/pipavlo82/receiptos-checker).
+
 ## How DataRanger compares
 
 DataRanger does not replace your tests or monitoring. It picks up where they stop: at the fix.
