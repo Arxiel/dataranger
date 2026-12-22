@@ -292,6 +292,9 @@ def main(argv=None):
                     c = r.get("chosen")
                     if r["table_level"] or not c or str(r["partition"]) not in verdict:
                         continue
+                    for key in ("residual", "residual_partition"):  # null in the log means "could not be checked"
+                        if key in c and c[key] is None:
+                            c[key] = float("inf")
                     c["correct"] = verdict[str(r["partition"])]
                     recs.append({"table_level": False, "candidates": [c]})
         lam = calibrate(recs, args.alpha, args.delta)
