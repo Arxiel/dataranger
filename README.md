@@ -13,6 +13,7 @@
   <a href="https://doi.org/10.5281/zenodo.23787418"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23787418.svg" alt="DOI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-5fb98a" alt="Python 3.10+">
   <a href="https://m8ven.ai/mcp/akshaysharma1088-dataranger-173v2d?s=readme"><img src="https://m8ven.ai/badge/mcp/akshaysharma1088-dataranger-173v2d?v=d052eb71331cfc977f48f7f620ded&variant=verified" alt="M8ven verified"></a>
+  <a href="https://hol.org/guard/extensions/mcp.dataranger"><img src="https://img.shields.io/badge/HOL_Guard%20|%20DataRanger-2E5AAC?logo=shield&logoColor=white" alt="Reviewed by HOL Guard"></a>
 </p>
 
 <p align="center">
