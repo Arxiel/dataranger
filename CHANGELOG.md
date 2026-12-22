@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.9.7 (2026-12-21)
 
-- **`audit.jsonl` is now strict JSON.** A residual that could not be checked against the control totals was written as a bare `Infinity`, which strict JSON readers reject. It is now `null`, and `calibrate` reads `null` as "could not be checked", so logs written by earlier versions still work. Found when an independent checker for `--row-id` traces refused the full log.
+A small fix release. No decision, repair or output file changes, except that `audit.jsonl` is now strict JSON.
+
+- **`audit.jsonl` is now strict JSON** (#264). A residual that could not be checked against the control totals was written as a bare `Infinity`, which strict JSON readers reject. It is now `null`, and `calibrate` reads `null` as "could not be checked", so logs written by earlier versions still work. Found when an independent checker for `--row-id` traces refused the full log (#260).
 
 ## 0.9.6 (2026-12-21)
 
