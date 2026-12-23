@@ -240,6 +240,11 @@ def patrol(facts: pd.DataFrame, refs: pd.DataFrame, manifest: pd.DataFrame, mapp
         if r["table_level"]:
             continue
         c = select(r, detect_ties=detect_ties)
+        if c and "volume_drop" in r["detectors"] and c["action"] != "reload":
+            # Totals that are short along with the table agree with it and prove nothing: a person decides.
+            r["held_for"] = "the day is far below its usual volume and no fix brings the rows back"
+            r["chosen"] = c
+            continue
         if c and not c.get("ambiguous_tie") and c["tier"] == "auto" and c["residual"] <= lam:
             r["decision"] = "no action needed" if c["action"] == "none" else "auto-fixed"
             r["applied"] = c["fix"]

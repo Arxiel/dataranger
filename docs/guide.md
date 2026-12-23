@@ -47,6 +47,8 @@ dataranger patrol --facts-file payments.csv --ref-file customers.csv \
 
 A partition that is *short* of its control totals and is no more than `--lateness-days` days older than the most recent day in the data is reported as **still open** — neither auto-fixed nor escalated — instead of as an incident. (DataRanger has no load timestamp to measure from, so the window counts back from the most recent day it sees, not from wall-clock time.) The next patrol checks it again: once the data fills in, the "still open" entry disappears on its own; if it's still short once it falls outside the window, it's reported as an ordinary incident. A *surplus* of rows is always reported immediately, inside the window or not, since extra rows are not what late arrivals look like. For a dbt model, set `lateness_days` in the `meta.dataranger` block instead of passing the flag every time.
 
+A day that is far below its usual volume also goes to a person when no reload from the source brings the rows back, even if the table agrees with its control totals. Totals built from the same incomplete extract are short too, so the match proves nothing. A real quiet day, such as a holiday, will also be sent for review.
+
 ## Control totals from a flat file's own trailer record
 
 When the source is a flat file, its own trailer line (or a sidecar `.ctl` file) is often stronger evidence than a totals table computed downstream, because the sender wrote it:
