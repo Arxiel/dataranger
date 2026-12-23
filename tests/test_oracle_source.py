@@ -386,3 +386,12 @@ def test_the_cli_patrols_a_real_server(monkeypatch, tmp_path):
     assert main(["patrol", "--oracle", "--table", "dr_cli_facts", "--ref-table", "dr_cli_customers",
                  "--manifest-table", "dr_cli_totals", "--out", str(out), "--quiet"]) == 0
     assert (out / "dashboard.html").exists() and (out / "audit.jsonl").exists()
+
+
+@pytest.mark.parametrize("unknown", [9007199254740993, 2**70 + 1])
+def test_a_large_id_next_to_a_null_is_not_rounded(unknown):
+    frame = pd.DataFrame({"customer_id": pd.Series([unknown, None], dtype=object)})
+    read = ora._frame(FakeConnection([frame]), "select customer_id from facts")
+    assert read["customer_id"][0] == unknown
+    assert read["customer_id"].isna().tolist() == [False, True]
+    assert not read["customer_id"].isin([unknown - 1]).any()

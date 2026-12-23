@@ -13,6 +13,7 @@
   <a href="https://doi.org/10.5281/zenodo.23787418"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.23787418.svg" alt="DOI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-5fb98a" alt="Python 3.10+">
   <a href="https://m8ven.ai/mcp/akshaysharma1088-dataranger-173v2d?s=readme"><img src="https://m8ven.ai/badge/mcp/akshaysharma1088-dataranger-173v2d?v=d052eb71331cfc977f48f7f620ded&variant=verified" alt="M8ven verified"></a>
+  <a href="https://hol.org/guard/extensions/mcp.dataranger"><img src="https://img.shields.io/badge/HOL_Guard%20|%20DataRanger-2E5AAC?logo=shield&logoColor=white" alt="Reviewed by HOL Guard"></a>
 </p>
 
 <p align="center">
@@ -510,12 +511,12 @@ The BigQuery target is experimental: so far it has only run against a stand-in c
 
 Run a patrol in CI, after a load or on a schedule. The action writes the result to the job summary, uploads the report, and fails the job when an incident needs a person.
 
-<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c16.svg?v=9" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.9">
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c16.svg?v=10" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.10">
 
 <details><summary>Copy as text</summary>
 
 ```yaml
-- uses: akshaysharma1088/dataranger@v0.9.9
+- uses: akshaysharma1088/dataranger@v0.9.10
   with:
     snowflake: "true"
     table: ANALYTICS.GOLD.PAYMENTS
@@ -536,12 +537,12 @@ Run a patrol in CI, after a load or on a schedule. The action writes the result 
 
 After `dbt build`, one line is enough when the mapping is in the model's `meta` block:
 
-<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c17.svg?v=9" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.9">
+<img src="https://raw.githubusercontent.com/akshaysharma1088/dataranger/main/docs/assets/readme/code/c17.svg?v=10" alt="Terminal, yaml: - uses: akshaysharma1088/dataranger@v0.9.10">
 
 <details><summary>Copy as text</summary>
 
 ```yaml
-- uses: akshaysharma1088/dataranger@v0.9.9
+- uses: akshaysharma1088/dataranger@v0.9.10
   with:
     dbt-model: fct_payments
 ```
@@ -622,7 +623,7 @@ docker run --rm -i ghcr.io/akshaysharma1088/dataranger:latest
 
 Runs DataRanger as the same MCP server over stdio, for hosts that run tools in a container rather
 than a local Python environment. Pin a version instead of `latest` with
-`ghcr.io/akshaysharma1088/dataranger:v0.9.9`, and so on for any tagged release.
+`ghcr.io/akshaysharma1088/dataranger:v0.9.10`, and so on for any tagged release.
 
 </details>
 

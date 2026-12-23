@@ -117,13 +117,30 @@ def connect(params: dict):
     return conn
 
 
+def _keep_integers(frame: pd.DataFrame, rows: list) -> None:
+    """Keep whole numbers exact in a column that also holds NULLs.
+
+    pandas would make such a column float64, which rounds an ID above 2**53, so that an unknown
+    customer could read as a known one. Int64 holds the NULLs; a value too big for it stays a Python int.
+    """
+    for i, column in enumerate(frame.columns):
+        values = [row[i] for row in rows]
+        present = [v for v in values if v is not None]
+        if not present or len(present) == len(values) or any(type(v) is not int for v in present):
+            continue
+        fits = -(2**63) <= min(present) and max(present) < 2**63
+        frame[column] = pd.Series(values, index=frame.index, dtype="Int64" if fits else object)
+
+
 def _frame(conn, query: str) -> pd.DataFrame:
     cur = conn.cursor()
     try:
         cur.arraysize = 5000  # the default of 100 costs one round trip per hundred rows
         cur.execute(query)
         columns = [d[0] for d in cur.description]
-        frame = pd.DataFrame(list(cur.fetchall()), columns=columns)
+        rows = list(cur.fetchall())
+        frame = pd.DataFrame(rows, columns=columns)
+        _keep_integers(frame, rows)
         # CHAR and NCHAR values come back padded with spaces to the column's width. A CHAR(10) segment
         # would then match none of the control totals a VARCHAR2 column holds.
         for d in cur.description:
