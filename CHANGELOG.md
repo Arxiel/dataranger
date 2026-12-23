@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Read Oracle directly with `patrol --oracle`.** Install with `pip install "dataranger[oracle]"` (python-oracledb Thin mode, no Oracle Client). The URL comes from `DATARANGER_ORACLE_URL`, and the three reads run in one read-only transaction. See `docs/oracle.md`.
+
 ## 0.9.10 (2026-12-22)
 
 A fix release for failures an outside tester met on their own files.
