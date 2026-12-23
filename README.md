@@ -137,6 +137,8 @@ dataranger patrol --facts-file payments.csv --ref-file customers.csv \
 
 Use one source at a time. With files, `--table` is optional and only sets the report title (it defaults to the facts file name). Add `--days 45` to any source to patrol only the most recent days.
 
+DataRanger expects the date column to be called `txn_date` and the segment column `channel`. If yours have other names, say so: for columns called `date` and `segment`, add `--date date --segment segment`.
+
 The control-totals table has one row per date and segment, plus a row with segment `*` for the whole day, with columns `n` (rows) and `amount` (sum). Its date and segment columns carry the same names as in your facts, so `--date` and `--segment` apply to both. DataRanger never modifies your tables: fixed partitions go to `fixed_version.csv`, every decision and its evidence to `audit.jsonl`, a one-row-per-incident summary for spreadsheets to `incidents.csv`, and the morning report to `dashboard.html`.
 
 If you don't keep a control-totals table yet, build it from the raw or landing table the facts are loaded from, with the same column flags:

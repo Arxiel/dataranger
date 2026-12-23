@@ -31,6 +31,7 @@ Percent-encode a user name or password that holds `@`, `:`, `/`, `?`, `#` or `%`
 - A name created in `"Mixed Case"` must be given in quotes for a table. Columns named that way are not supported: put a view over the table.
 - Column names may hold letters, digits, `_` and `$`. A view is also the way to rename a column that holds `#`.
 - The control totals table uses the same date and segment column names as the facts. `--date` and `--segment` apply to both.
+- The control totals table needs one row per date and segment, plus a row with segment `*` for each date's whole-day total. Patrol stops and names the dates if the `*` rows are missing. Its columns are `n` (rows) and `amount` (sum).
 - An Oracle `DATE` carries a time of day. Days are compared by calendar date.
 - Trailing spaces of `CHAR` and `NCHAR` values are removed.
 
