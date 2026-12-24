@@ -53,3 +53,13 @@ By default, `patrol` writes its outputs to `dataranger-report/` and `demo` write
 ### Markdown job summary (`--summary-md`)
 
 Pass `--summary-md FILE` to `dataranger patrol` to append a concise Markdown summary (for example, `$GITHUB_STEP_SUMMARY` in GitHub Actions) alongside the report folder.
+
+## Control totals from SQLite
+
+Build control totals directly from a SQLite table (read-only) without exporting it first:
+
+```bash
+dataranger totals --sqlite shop.db --table raw_transactions --out control_totals.csv
+```
+
+Supports `--date`, `--segment`, `--amount`, `--key`, `--extras`, `--distinct`, and `--days`. Use `--out PATH`; `--out-table` is only for `--db` (DuckDB). See [SQLite integration](sqlite.md).
