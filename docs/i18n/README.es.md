@@ -1,4 +1,4 @@
-# DataRanger — Inicio rápido (Español)
+# DataRanger: Inicio rápido (Español)
 
 <p>
   <a href="https://github.com/akshaysharma1088/dataranger#readme">English</a> · <strong>Español</strong>
