@@ -7,6 +7,7 @@
 - **Write a JUnit XML report with `patrol --junit-out FILE`** (#286). The report holds one test case per incident, with a failure when an incident needs a person and a pass when it was fixed or checked and left alone. A clean patrol writes one passing case, and the exit code does not change. See the JUnit XML report section in `docs/automation.md`.
 - **Read Oracle directly with `patrol --oracle`.** Install with `pip install "dataranger[oracle]"` (python-oracledb Thin mode, no Oracle Client). The URL comes from `DATARANGER_ORACLE_URL`, and the three reads run in one read-only transaction. See `docs/oracle.md`.
 - **A short day is no longer passed because its control totals are short too.** A day flagged for a volume drop now goes to a person unless a reload brings the rows back. It used to read "no action needed" when the totals agreed with the short table. A real quiet day, such as a holiday, is now sent for review.
+- **Daily patrol as a Kestra flow** (#233, contributed by @Riya-311). `examples/kestra/flow.yaml` runs `dataranger==0.9.10` in Docker on a daily schedule and fails the flow run when an incident needs a person (exit code 2).
 
 ## 0.9.10 (2026-12-22)
 
