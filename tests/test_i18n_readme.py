@@ -44,7 +44,7 @@ def test_main_readme_links_to_spanish_quickstart():
     assert "docs/i18n/README.es.md" in readme_head
     assert SPANISH_README.is_file()
     first_line = SPANISH_README.read_text(encoding="utf-8").splitlines()[0]
-    assert first_line == "# DataRanger: Inicio rápido (Español)"
+    assert first_line == "# DataRanger: Inicio rápido (español)"
 
 
 def test_spanish_quickstart_relative_links_resolve():
