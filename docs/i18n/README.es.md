@@ -54,7 +54,7 @@ Si tienes una tabla de hechos particionada por fecha, una tabla de referencia y 
 
 ```bash
 dataranger patrol --db warehouse.duckdb --table payments --ref-table customers \
-    --manifest-table control_totals --key payment_id --reference customer_id \
+    --manifest-table ops.payments_totals --key payment_id --reference customer_id \
     --date booking_date --segment channel --amount amount
 ```
 

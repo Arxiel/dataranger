@@ -64,9 +64,21 @@ def test_spanish_quickstart_commands_parse_and_run(tmp_path, monkeypatch):
     assert {"demo", "patrol", "totals", "calibrate", "completion"} <= subcommands
 
     parser = build_parser()
+    db_totals = []
+    db_patrols = []
     for argv in invocations:
         parsed = parser.parse_args(argv)
         assert parsed.command == argv[0]
+        if parsed.command == "totals" and parsed.db:
+            db_totals.append(parsed)
+        elif parsed.command == "patrol" and parsed.db:
+            db_patrols.append(parsed)
+
+    assert len(db_totals) == 1 and len(db_patrols) == 1
+    out_table = db_totals[0].out_table
+    manifest_table = db_patrols[0].manifest_table
+    assert out_table and manifest_table
+    assert out_table == manifest_table
 
     monkeypatch.chdir(tmp_path)
     raw = pd.DataFrame([
