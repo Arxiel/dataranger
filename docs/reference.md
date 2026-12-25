@@ -54,6 +54,10 @@ By default, `patrol` writes its outputs to `dataranger-report/` and `demo` write
 
 Pass `--summary-md FILE` to `dataranger patrol` to append a concise Markdown summary (for example, `$GITHUB_STEP_SUMMARY` in GitHub Actions) alongside the report folder.
 
+### JUnit XML report (`--junit-out`)
+
+Pass `--junit-out FILE` to `dataranger patrol` to write a JUnit XML report to that file, for CI systems that show test results. The file holds one test case per incident: a failure when an incident needs a person, a pass when it was fixed or checked and left alone, and a skipped case when it is still waiting on late data. A clean patrol writes one passing case. The option does not change the exit code.
+
 ## Control totals from SQLite
 
 Build control totals directly from a SQLite table (read-only) without exporting it first:
