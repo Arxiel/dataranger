@@ -10,7 +10,7 @@ DataRanger reads from Snowflake, dbt models, DuckDB and files, and runs from the
 
 A scheduled patrol can run with `--quiet`: it prints nothing to stdout when no incident needs a person, and prints the usual summary when one escalates, so a nightly log stays empty unless the job needs a look. Notes and errors still go to stderr, the exit code does not change, and `--quiet` cannot be combined with `--json`. See the [exit codes and report files reference](reference.md) for how to handle exit codes and `--json` output in CI.
 
-To run it on a schedule, see the [GitHub Actions example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/scheduled/README.md), the [Airflow DAG example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/airflow/README.md), the [Prefect flow example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/prefect/README.md) and the [Dagster asset example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/dagster/README.md).
+To run it on a schedule, see the [GitHub Actions example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/scheduled/README.md), the [Airflow DAG example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/airflow/README.md), the [Prefect flow example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/prefect/README.md), the [Dagster asset example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/dagster/README.md) and the [Kestra flow example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/kestra/README.md).
 
 ## JUnit XML report
 
@@ -66,6 +66,10 @@ Use the [daily patrol flow example](https://github.com/akshaysharma1088/datarang
 
 Use the [daily patrol asset example](https://github.com/akshaysharma1088/dataranger/tree/main/examples/dagster). Begin with a read-only connection and review generated reports before considering changes to production workflows.
 
+## Kestra
+
+See the [Kestra flow example](https://github.com/akshaysharma1088/dataranger/blob/main/examples/kestra/README.md) and its [flow.yaml](https://github.com/akshaysharma1088/dataranger/blob/main/examples/kestra/flow.yaml) for a daily scheduled patrol running `dataranger==0.9.10` in Docker with `--json --fail-on-escalate`. Exit code `2` fails the Kestra run when human review is needed.
+
 ## Webhook notifications
 
 Pass `--notify-webhook URL` (or set `DATARANGER_WEBHOOK`) to post the patrol summary to chat whenever an incident needs a person. Add `--notify-always` to also post when nothing needs a person.
@@ -77,6 +81,7 @@ Supported incoming webhooks:
 - **Microsoft Teams Workflows** (`.logic.azure.com`, `.powerplatform.com`; sent as an Adaptive Card)
 - **Discord** (`discord.com`, `discordapp.com`; sent as `{"content": ...}`, cut at 2,000 characters)
 - **Google Chat** (`chat.googleapis.com`; sent as `{"text": ...}` with plain-line formatting instead of Markdown tables, cut at 4,096 characters)
+- **Telegram** (Bot API `sendMessage`, up to 4,096 characters, see setup below)
 - **PagerDuty** (`events.pagerduty.com`, `events.eu.pagerduty.com`; sent as an Events API v2 trigger or resolve event, see below)
 
 ### Mattermost and Rocket.Chat
@@ -85,6 +90,19 @@ Supported incoming webhooks:
 - **Rocket.Chat:** Go to [Manage > Workspace > Integrations > New > Incoming](https://docs.rocket.chat/docs/integrations). Enable the integration, set **Post to Channel** and **Post as** (a channel member with permission to impersonate other users), then save and copy the **Webhook URL** (`/hooks/<id>/<token>`). DataRanger cuts at a line break and notes what was left out to fit the default of 5,000 characters (some emoji count as two). If your workspace sets a lower [message limit](https://docs.rocket.chat/docs/message), it may still reject the summary.
 
 Store the URL as `DATARANGER_WEBHOOK` in your scheduler's secrets. Neither service needs a particular hostname. Both get the same `{"text": ...}` body as Slack. On hosts without a special payload format, the Rocket.Chat limit applies to any path ending in `/hooks/<id>/<token>`, including behind a site prefix.
+
+### Telegram
+
+Create a bot with @BotFather. Start a conversation with the bot or add it to a group where it can post.
+Set `DATARANGER_TELEGRAM_CHAT_ID` to the destination chat ID (keep the minus sign for groups) or a channel
+username such as `@patrol_alerts`. Store the full `https://api.telegram.org/bot<token>/sendMessage` URL
+as the secret `DATARANGER_WEBHOOK` in your scheduler. It contains the bot token, so keep it out of command
+history and logs.
+
+For example, with both variables set, run your usual patrol with `--notify-always` to check delivery even
+on a clean day. Remove that flag to send only when someone needs to review an incident. The bot sends
+[plain text](https://core.telegram.org/bots/api#sendmessage) and cuts long summaries at whole lines to fit
+4,096 characters. A missing chat ID skips delivery and prints a note without changing the patrol exit code.
 
 ### PagerDuty
 
